@@ -4,248 +4,334 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luis Pérez Velasco, datos e infraestructura</title>
-<meta name="description" content="Luis Pérez Velasco, estudiante de Ingeniería Informática en la UGR: ciencia de datos, infraestructura, redes y seguridad.">
+<meta name="description" content="Portfolio de Luis Pérez Velasco, estudiante de Ingeniería Informática en la UGR: ciencia de datos, infraestructura, redes y seguridad.">
 <meta property="og:title" content="Luis Pérez Velasco, datos e infraestructura">
-<meta property="og:description" content="Ingeniería Informática (UGR). Ciencia de datos, infraestructura, redes y seguridad.">
 <meta property="og:image" content="https://github.com/LuisPV05.png">
 <link rel="icon" href="https://github.com/LuisPV05.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('js');
+try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}
+</script>
 <style>
-/* hallmark: editorial, paper index, one vermilion accent */
-/* critique: no cards, gradients, icons or bars; type and rules carry the page */
+/* hallmark: editorial, paper and ink, one signal colour (vermilion), serif display over a ruled grid */
+/* critique: ruled typographic rows replace cards; the hero picture is a live degradation curve that echoes the Predictive-Maintenance project */
 :root{
-  --paper:#f3eee4; --ink:#17140f; --muted:#675f52; --rule:#cdc4b2; --accent:#c4301b;
-  --serif:'Fraunces',Georgia,'Times New Roman',serif;
-  --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --wrap:1180px;
+  --paper:#f3eee4; --paper-2:#e8e1d1; --ink:#16140f; --ink-2:#575242; --line:#cdc5b1;
+  --signal:#c93a19; --on-signal:#ffffff;
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --maxw:1200px;
 }
-*{box-sizing:border-box;margin:0}
-html{overflow-x:clip;scroll-behavior:smooth}
-body{overflow-x:clip;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:.2em;text-decoration-thickness:1px;transition:color .15s,text-decoration-color .15s}
-a:hover{color:var(--accent);text-decoration-color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:9}
+:root[data-theme="dark"]{
+  --paper:#14130f; --paper-2:#1d1b16; --ink:#efe9da; --ink-2:#aaa491; --line:#3a362c;
+  --signal:#ff7a4d; --on-signal:#14130f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:var(--ink);text-decoration-color:var(--signal);text-decoration-thickness:.12em;text-underline-offset:.2em}
+a:hover{color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:.5rem 1rem;z-index:20}
 .skip:focus{left:8px}
-.wrap{width:min(100% - 48px,var(--wrap));margin-inline:auto}
-h1,h2,h3{font-family:var(--serif);font-weight:500;overflow-wrap:break-word;min-width:0}
+.wrap{width:min(100% - 2.5rem,var(--maxw));margin-inline:auto}
 
-/* top */
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding:22px 0;font-size:.95rem}
-.top b{font-family:var(--serif);font-weight:600}
-.top ul{display:flex;flex-wrap:wrap;gap:6px 24px;list-style:none;padding:0}
-.top a{color:var(--muted);text-decoration:none}
-.top a:hover{color:var(--accent)}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;min-height:60px}
+.brand{font-weight:600;text-decoration:none}
+nav ul{display:flex;gap:.25rem;overflow-x:auto}
+nav a{display:block;padding:.5rem .7rem;color:var(--ink-2);text-decoration:none;font-size:.95rem;white-space:nowrap}
+nav a:hover,nav a[aria-current="true"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:.12em;text-underline-offset:.3em}
+#theme{font:inherit;font-size:.95rem;color:var(--ink);background:none;border:1px solid var(--ink);padding:.4rem .9rem;cursor:pointer;transition:background-color .2s,color .2s}
+#theme:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:860px){header .wrap{padding-block:.5rem}nav{order:3;width:100%}}
 
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:56px;align-items:end;padding:40px 0 80px}
-h1{font-size:clamp(3.2rem,8.4vw,7rem);line-height:.94;letter-spacing:-.025em;margin-bottom:28px}
-.hero p{font-size:1.25rem;line-height:1.5;max-width:34em;margin-bottom:32px}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
-.btn{display:inline-block;background:var(--ink);color:var(--paper);padding:13px 24px;font-weight:600;text-decoration:none;transition:background-color .15s}
-.btn:hover{background:var(--accent);color:var(--paper)}
-.hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-.hero figcaption{margin-top:10px;font-size:.9rem;color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;min-height:calc(100svh - 61px);padding-block:clamp(2.5rem,6vw,5rem)}
+h1{font:400 clamp(3rem,8.5vw,6.4rem)/.95 var(--font-display);font-variation-settings:"opsz" 144;letter-spacing:-.03em;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+.sub{max-width:36ch;font-size:1.25rem;color:var(--ink-2);margin:1.5rem 0 2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.8rem 1.4rem;border:1px solid var(--ink);text-decoration:none;font-weight:500;transition:background-color .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.p{background:var(--signal);border-color:var(--signal);color:var(--on-signal)}
+.btn.p:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.plot{border:1px solid var(--ink);background:var(--paper-2);min-width:0}
+.plot canvas{display:block;width:100%;aspect-ratio:5/4;cursor:crosshair}
+.plot figcaption{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:.65rem .9rem;border-top:1px solid var(--ink);font-size:.85rem;color:var(--ink-2)}
+.plot output{font:400 .85rem var(--font-mono);color:var(--ink)}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}}
 
-/* sections */
-.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:32px;border-top:1px solid var(--ink);padding:28px 0 80px}
-.sec>h2{font-size:1.6rem;line-height:1.15}
-.about p{max-width:38em;font-size:1.15rem}
-.about p+p{margin-top:1em}
-.about strong{font-weight:600}
+section{padding-block:clamp(3.5rem,8vw,6.5rem);border-top:1px solid var(--ink)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(1.5rem,5vw,4rem);align-items:start}
+.split>h2{position:sticky;top:90px}
+h2{font:400 clamp(2rem,4.2vw,3.2rem)/1.05 var(--font-display);letter-spacing:-.02em;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+@media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.split>h2{position:static}}
+.lead{color:var(--ink-2);max-width:60ch;margin-bottom:1.5rem}
 
-.filters{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:8px}
-.filters button{font:inherit;font-size:.95rem;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:4px 0;cursor:pointer;transition:color .15s,border-color .15s}
+.filters{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-bottom:1.5rem}
+.filters button{font:inherit;font-size:.95rem;color:var(--ink-2);background:none;border:0;border-bottom:2px solid transparent;padding:.35rem 0;cursor:pointer}
 .filters button:hover{color:var(--ink)}
-.filters button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent)}
-.row{display:grid;grid-template-columns:3rem minmax(0,1fr) minmax(0,13rem);gap:8px 24px;padding:24px 0;border-top:1px solid var(--rule);text-decoration:none}
-.row:first-of-type{border-top-color:var(--ink)}
-.row[hidden]{display:none}
-.row .n{font-family:var(--serif);color:var(--muted)}
-.row h3{font-size:1.45rem;line-height:1.2;margin-bottom:6px;transition:color .15s}
-.row:hover h3{color:var(--accent)}
-.row p{color:var(--ink);max-width:40em}
-.row .tags{margin-top:8px;font-size:.92rem;color:var(--muted)}
-.row .side{font-size:.92rem;color:var(--muted)}
-.row .side b{display:block;font-family:var(--serif);font-size:1.05rem;font-weight:500;color:var(--accent);margin-bottom:4px}
+.filters button[aria-pressed="true"]{color:var(--ink);border-color:var(--signal)}
+#list{border-top:1px solid var(--ink)}
+.item{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:2.5rem minmax(0,1fr) auto;gap:.25rem 1rem;align-items:baseline;width:100%;padding:1.2rem 0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.num{font:400 .85rem var(--font-mono);color:var(--ink-2)}
+.name{font:400 clamp(1.5rem,3vw,2.2rem)/1.1 var(--font-display);overflow-wrap:anywhere;transition:transform .25s,color .25s}
+.row:hover .name,.row[aria-expanded="true"] .name{transform:translateX(.5rem);color:var(--signal)}
+.meta{font-size:.88rem;color:var(--ink-2);text-align:right}
+.panel{padding:0 0 1.75rem 3.5rem;max-width:68ch;animation:in .3s ease-out}
+.panel p{color:var(--ink-2);margin-bottom:1rem}
+.panel .k{font:400 1.5rem/1.2 var(--font-display);color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.1rem}
+.tags li{border:1px solid var(--line);padding:.1rem .65rem;font-size:.85rem;border-radius:99px}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (max-width:700px){.row{grid-template-columns:2rem minmax(0,1fr)}.meta{grid-column:2;text-align:left}.panel{padding-left:0}}
 
-dl.stack div,ul.list li{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--rule)}
-dl.stack div:first-child,ul.list li:first-child{border-top-color:var(--ink)}
-dt{font-weight:600}
-dd,.list span{color:var(--muted)}
-ul.list{list-style:none;padding:0}
-ul.list li{grid-template-columns:minmax(0,1fr) minmax(0,15rem) 6rem}
-ul.list li b{font-weight:500}
-ul.list a{text-align:right}
+.about p{font:400 clamp(1.3rem,2.4vw,1.8rem)/1.35 var(--font-display);margin-bottom:2rem;max-width:34ch}
+dl{margin:0;border-top:1px solid var(--ink)}
+dl div{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+dt{color:var(--ink-2);font-size:.92rem}
+dd{margin:0}
 
-.contact{display:block;font-family:var(--serif);font-size:clamp(1.6rem,4.4vw,3.2rem);line-height:1.1;overflow-wrap:anywhere;text-decoration-color:var(--accent);text-decoration-thickness:2px;margin-bottom:20px}
-.contact-p{color:var(--muted)}
-footer{border-top:1px solid var(--ink);padding:22px 0 40px;font-size:.92rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2rem 1.5rem}
+h3{font:600 1rem var(--font-body);padding-bottom:.55rem;margin-bottom:.6rem;border-bottom:1px solid var(--ink)}
+.cols li{padding:.15rem 0;color:var(--ink-2)}
 
-@media (max-width:860px){
-  .hero{grid-template-columns:minmax(0,1fr);gap:36px;padding-bottom:56px}
-  .hero figure{max-width:320px}
-  .sec{grid-template-columns:minmax(0,1fr);gap:18px;padding-bottom:56px}
-  .row{grid-template-columns:minmax(0,1fr)}
-  dl.stack div,ul.list li{grid-template-columns:minmax(0,1fr)}
-  ul.list a{text-align:left}
-}
+.cert,.lang{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(5.5rem,auto);gap:.25rem 1rem;align-items:baseline;padding:.95rem 0;border-bottom:1px solid var(--line)}
+.certs,.langs{border-top:1px solid var(--ink)}
+.cert span+span,.lang b+span{color:var(--ink-2);font-size:.92rem}
+.cert a,.cert em{justify-self:end;font-size:.92rem;font-style:normal;color:var(--ink-2)}
+.cert a{color:var(--ink)}
+.lang{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(5.5rem,auto)}
+.lang b{font:400 1.3rem var(--font-display)}
+.seg{display:flex;gap:4px;max-width:12rem}
+.seg i{flex:1;height:6px;background:var(--line)}
+.seg i.on{background:var(--ink)}
+@media (max-width:700px){.cert,.lang{grid-template-columns:minmax(0,1fr)}.cert a,.cert em{justify-self:start}}
+
+.mail{display:inline-block;font:400 clamp(1.6rem,5.2vw,3.6rem)/1.1 var(--font-display);letter-spacing:-.02em;overflow-wrap:anywhere;margin-bottom:1.5rem}
+footer{border-top:1px solid var(--ink);padding:1.5rem 0;color:var(--ink-2);font-size:.9rem}
+
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease-out,transform .6s ease-out}
+.js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *{transition:none!important}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .name,.btn,#theme{transition:none}
+  .panel{animation:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
-<div class="wrap">
-  <header class="top">
-    <b>Luis Pérez Velasco</b>
-    <nav aria-label="Principal"><ul>
-      <li><a href="#sobre-mi">Sobre mí</a></li>
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#tecnologias">Tecnologías</a></li>
-      <li><a href="#formacion">Certificaciones</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul></nav>
-  </header>
-
-  <main id="main">
-    <section class="hero">
-      <div>
-        <h1>Luis Pérez Velasco</h1>
-        <p>Estudiante de último curso de Ingeniería Informática en la Universidad de Granada. Trabajo con datos, infraestructura y redes, y quiero llevar el análisis de datos al mundo del motor.</p>
-        <div class="acts">
-          <a class="btn" href="#proyectos">Ver proyectos</a>
-          <a href="mailto:luisperezvelasco545@gmail.com">Escribirme</a>
-        </div>
-      </div>
-      <figure>
-        <img src="https://github.com/LuisPV05.png?size=800" alt="Retrato de Luis Pérez Velasco" width="800" height="1000">
-        <figcaption>Granada, España</figcaption>
-      </figure>
-    </section>
-
-    <section class="sec about" id="sobre-mi">
-      <h2>Sobre mí</h2>
-      <div>
-        <p>Estudio <strong>Ingeniería Informática</strong> en la <strong>Universidad de Granada</strong>, con Mención en Tecnologías de la Información. Me muevo entre la programación, la infraestructura y los sistemas.</p>
-        <p>Cada vez me centro más en el <strong>análisis de datos</strong>: mi objetivo es formarme en ingeniería de análisis de datos y aplicarla al motor. Ahora construyo aplicaciones en Go y proyectos de ciencia de datos con Python.</p>
-      </div>
-    </section>
-
-    <section class="sec" id="proyectos">
-      <h2>Proyectos</h2>
-      <div>
-        <div class="filters" id="filters" role="group" aria-label="Filtrar proyectos" hidden>
-          <button type="button" data-f="all" aria-pressed="true">Todos</button>
-          <button type="button" data-f="datos" aria-pressed="false">Datos</button>
-          <button type="button" data-f="infra" aria-pressed="false">Infraestructura y seguridad</button>
-          <button type="button" data-f="dev" aria-pressed="false">Desarrollo</button>
-          <button type="button" data-f="prev" aria-pressed="false">Cursos anteriores</button>
-        </div>
-        <div id="projects">
-          <a class="row" data-c="datos" href="https://github.com/LuisPV05/Predictive-Maintenance" target="_blank" rel="noopener">
-            <span class="n">01</span>
-            <div><h3>Predictive-Maintenance</h3><p>Predicción de la vida útil restante de motores con el dataset NASA C-MAPSS. Validación sin fuga de datos (GroupKFold), LightGBM y un dashboard en Excel con alertas y KPIs para el jefe de taller.</p><p class="tags">Python, pandas, scikit-learn, LightGBM, FastAPI, GitHub Actions</p></div>
-            <div class="side"><b>RMSE 17,4</b>Proyecto personal</div>
-          </a>
-          <a class="row" data-c="datos" href="https://github.com/LuisPV05/Music-Patern-Analysis" target="_blank" rel="noopener">
-            <span class="n">02</span>
-            <div><h3>Music-Pattern-Analysis</h3><p>Análisis del Spotify Tracks Dataset: limpieza reproducible, análisis por género, clustering K-Means con PCA y predicción de popularidad con Random Forest. Flujo completo con issues, ramas, PRs y release v1.0.0.</p><p class="tags">Python, pandas, scikit-learn, seaborn, scipy</p></div>
-            <div class="side"><b>114.000 canciones</b>Proyecto personal</div>
-          </a>
-          <a class="row" data-c="datos" href="https://github.com/LuisPV05/F1-Analysis" target="_blank" rel="noopener">
-            <span class="n">03</span>
-            <div><h3>F1-Analysis</h3><p>Análisis de carreras, temporadas y campeonatos de Fórmula 1.</p><p class="tags">Python, FastF1, Jolpica</p></div>
-            <div class="side">Proyecto personal</div>
-          </a>
-          <a class="row" data-c="infra" href="https://github.com/Carlitros20/suricata-ids-lab" target="_blank" rel="noopener">
-            <span class="n">04</span>
-            <div><h3>Suricata IDS</h3><p>IDS de red con Suricata sobre una granja web en Docker (Nginx y 8 Apache), con reglas de detección propias y un laboratorio de ataque con Kali Linux.</p><p class="tags">Suricata, Docker, iptables, OpenSSL</p></div>
-            <div class="side"><b>37 reglas propias</b>Servicios Web de Altas Prestaciones, 2025-26</div>
-          </a>
-          <a class="row" data-c="infra" href="https://github.com/LuisPV05/SPSI-Ataque-LFSR" target="_blank" rel="noopener">
-            <span class="n">05</span>
-            <div><h3>SPSI Ataque LFSR</h3><p>Ataque a un LFSR con Berlekamp-Massey: cifrar un texto y recuperarlo conociendo solo unos bits del texto llano.</p><p class="tags">OpenSSL, Berlekamp-Massey</p></div>
-            <div class="side">Seguridad</div>
-          </a>
-          <a class="row" data-c="dev" href="https://github.com/LuisPV05/LuisMecanico" target="_blank" rel="noopener">
-            <span class="n">06</span>
-            <div><h3>LuisMecánico</h3><p>Aplicación para gestionar citas en un taller mecánico, teniendo en cuenta la disponibilidad de recursos y la planificación de las operaciones.</p><p class="tags">Go</p></div>
-            <div class="side">Infraestructura Virtual, 2026-27</div>
-          </a>
-          <a class="row" data-c="dev" href="https://github.com/JJ/Dermallorente" target="_blank" rel="noopener">
-            <span class="n">07</span>
-            <div><h3>Dermallorente</h3><p>Aplicación para personas con dermatitis, psoriasis y similares: muestra el clima de Granada para elegir cuándo salir sin que les afecte.</p><p class="tags">Go</p></div>
-            <div class="side">Infraestructura Virtual, 2026-27</div>
-          </a>
-          <a class="row" data-c="dev" href="https://github.com/LuisPV05/EleccionMasterAndalucia" target="_blank" rel="noopener">
-            <span class="n">08</span>
-            <div><h3>EleccionMasterAndalucia</h3><p>Modelo de la elección de másteres en Andalucía.</p><p class="tags">Python</p></div>
-            <div class="side">Infraestructura Virtual</div>
-          </a>
-          <a class="row" data-c="prev" href="https://github.com/LuisPV05/MP_Luis" target="_blank" rel="noopener">
-            <span class="n">09</span>
-            <div><h3>Kmer</h3><p>Prácticas centradas en el procesamiento de secuencias de ADN mediante kmers.</p><p class="tags">C++</p></div>
-            <div class="side">Metodología de la Programación, 2023-24</div>
-          </a>
-          <a class="row" data-c="prev" href="https://github.com/LuisPV05/Irrgarten" target="_blank" rel="noopener">
-            <span class="n">10</span>
-            <div><h3>Irrgarten</h3><p>Proyecto de la asignatura de Programación y Diseño Orientado a Objetos.</p><p class="tags">Java</p></div>
-            <div class="side">Programación y Diseño Orientado a Objetos, 2024-25</div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="tecnologias">
-      <h2>Tecnologías</h2>
-      <dl class="stack">
-        <div><dt>Datos</dt><dd>Python, pandas, scikit-learn, LightGBM, FastAPI, MATLAB, MongoDB</dd></div>
-        <div><dt>Redes y seguridad</dt><dd>Wireshark, Nmap, iptables, Suricata IDS, OpenSSL, Cisco Packet Tracer</dd></div>
-        <div><dt>Infraestructura</dt><dd>Linux, Docker, Nginx, Apache, Git, GitHub Actions</dd></div>
-        <div><dt>Lenguajes</dt><dd>Python, Go, Java, C++, TypeScript, HTML5</dd></div>
-        <div><dt>Idiomas</dt><dd>Español nativo, inglés C1 (Cambridge Advanced), alemán básico</dd></div>
-      </dl>
-    </section>
-
-    <section class="sec" id="formacion">
-      <h2>Certificaciones</h2>
-      <ul class="list">
-        <li><b>Data Analysis and Insights</b><span>IBM SkillsBuild</span><a href="https://www.credly.com/badges/a8804ed3-6454-4756-8008-5f2527f52ed8/public_url" target="_blank" rel="noopener">Verificar</a></li>
-        <li><b>Data Fundamentals</b><span>IBM SkillsBuild</span><a href="https://www.credly.com/badges/3289d890-e3e3-433e-9d8e-85e32058f2cb/public_url" target="_blank" rel="noopener">Verificar</a></li>
-        <li><b>Introducción al análisis de datos</b><span>Microsoft Learn</span><a href="https://learn.microsoft.com/api/achievements/share/es-es/LuisPerez-8971/DHTL5XDJ?sharingId=A37419E4C58EF9B0" target="_blank" rel="noopener">Verificar</a></li>
-        <li><b>MATLAB Onramp</b><span>MathWorks</span><a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=a8a5e95a-ddc7-48d9-b7e7-18a6fa57c5bf&amp;" target="_blank" rel="noopener">Verificar</a></li>
-        <li><b>Simulink Onramp</b><span>MathWorks</span><a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=bab09ac9-419f-4df5-b1c8-6c3e22455b94&amp;" target="_blank" rel="noopener">Verificar</a></li>
-        <li><b>GitHub Foundations (preparatoria)</b><span>DataCamp</span><a href="https://github.com/LuisPV05/LuisPV05/blob/main/certificados/GitHub-Foundations.pdf" target="_blank" rel="noopener">Verificar</a></li>
-        <li><b>C1 Advanced (CAE)</b><span>Cambridge English</span><span>Julio de 2023</span></li>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio">Luis Pérez Velasco</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#herramientas">Herramientas</a></li>
+        <li><a href="#certificaciones">Certificaciones</a></li>
+        <li><a href="#idiomas">Idiomas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
       </ul>
-    </section>
+    </nav>
+    <button id="theme" type="button">Modo oscuro</button>
+  </div>
+</header>
 
-    <section class="sec" id="contacto">
-      <h2>Contacto</h2>
-      <div>
-        <a class="contact" href="mailto:luisperezvelasco545@gmail.com">luisperezvelasco545@gmail.com</a>
-        <p class="contact-p">Para comentar un proyecto, unas prácticas o una oportunidad. También en <a href="https://github.com/LuisPV05" target="_blank" rel="noopener">GitHub</a>.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>© 2026 Luis Pérez Velasco, Granada, España</footer>
+<main id="main">
+<div class="wrap hero" id="inicio">
+  <div>
+    <h1>Luis Pérez Velasco</h1>
+    <p class="sub">Ingeniería Informática en la UGR: datos, infraestructura y sistemas, con el motor como destino.</p>
+    <div class="btns">
+      <a class="btn p" href="#proyectos">Ver proyectos</a>
+      <a class="btn" href="mailto:luisperezvelasco545@gmail.com">Escribirme</a>
+    </div>
+  </div>
+  <figure class="plot">
+    <canvas id="sig" role="img" aria-label="Curva de degradación sintética con una predicción discontinua hasta el umbral de fallo"></canvas>
+    <figcaption><span>Ilustración sintética. Mueve el cursor para separar lo medido de lo previsto.</span><output id="ro">ciclo 000</output></figcaption>
+  </figure>
 </div>
 
+<section id="proyectos"><div class="wrap split">
+  <h2>Proyectos</h2>
+  <div class="rv">
+    <p class="lead">Datos, infraestructura y desarrollo. Abre una fila para ver el detalle y el repositorio.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar proyectos"></div>
+    <ul id="list"></ul>
+    <noscript><p>Los proyectos están en <a href="https://github.com/LuisPV05">github.com/LuisPV05</a>.</p></noscript>
+  </div>
+</div></section>
+
+<section id="sobre-mi"><div class="wrap split">
+  <h2>Del código a los datos</h2>
+  <div class="about rv">
+    <p>Último curso de Ingeniería Informática en la Universidad de Granada, con Mención en Tecnologías de la Información.</p>
+    <dl>
+      <div><dt>Estudio</dt><dd>Ingeniería Informática, Mención en TI</dd></div>
+      <div><dt>Construyo</dt><dd>Aplicaciones en Go y proyectos de ciencia de datos con Python</dd></div>
+      <div><dt>Objetivo</dt><dd>Formarme en ingeniería de análisis de datos y aplicarla al mundo del motor</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section id="herramientas"><div class="wrap split">
+  <h2>Herramientas</h2>
+  <div class="cols rv">
+    <div><h3>Datos</h3><ul><li>Python</li><li>pandas</li><li>scikit-learn</li><li>LightGBM</li><li>FastAPI</li><li>MATLAB</li><li>MongoDB</li></ul></div>
+    <div><h3>Redes y seguridad</h3><ul><li>Wireshark</li><li>Nmap</li><li>iptables</li><li>Suricata IDS</li><li>OpenSSL</li><li>Cisco Packet Tracer</li></ul></div>
+    <div><h3>Infraestructura</h3><ul><li>Linux</li><li>Docker</li><li>Nginx</li><li>Apache</li><li>Git</li><li>GitHub Actions</li></ul></div>
+    <div><h3>Lenguajes</h3><ul><li>Python</li><li>Go</li><li>Java</li><li>C++</li><li>TypeScript</li><li>HTML5</li></ul></div>
+  </div>
+</div></section>
+
+<section id="certificaciones"><div class="wrap split">
+  <h2>Certificaciones</h2>
+  <ul class="certs rv">
+    <li class="cert"><span>Data Analysis and Insights</span><span>IBM SkillsBuild</span><a href="https://www.credly.com/badges/a8804ed3-6454-4756-8008-5f2527f52ed8/public_url" target="_blank" rel="noopener">Verificar</a></li>
+    <li class="cert"><span>Data Fundamentals</span><span>IBM SkillsBuild</span><a href="https://www.credly.com/badges/3289d890-e3e3-433e-9d8e-85e32058f2cb/public_url" target="_blank" rel="noopener">Verificar</a></li>
+    <li class="cert"><span>Introducción al análisis de datos</span><span>Microsoft Learn</span><a href="https://learn.microsoft.com/api/achievements/share/es-es/LuisPerez-8971/DHTL5XDJ?sharingId=A37419E4C58EF9B0" target="_blank" rel="noopener">Verificar</a></li>
+    <li class="cert"><span>MATLAB Onramp</span><span>MathWorks</span><a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=a8a5e95a-ddc7-48d9-b7e7-18a6fa57c5bf&amp;" target="_blank" rel="noopener">Verificar</a></li>
+    <li class="cert"><span>Simulink Onramp</span><span>MathWorks</span><a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=bab09ac9-419f-4df5-b1c8-6c3e22455b94&amp;" target="_blank" rel="noopener">Verificar</a></li>
+    <li class="cert"><span>GitHub Foundations (preparatoria)</span><span>DataCamp</span><a href="https://github.com/LuisPV05/LuisPV05/blob/main/certificados/GitHub-Foundations.pdf" target="_blank" rel="noopener">Verificar</a></li>
+    <li class="cert"><span>C1 Advanced (CAE)</span><span>Cambridge English</span><em>Sin enlace público</em></li>
+  </ul>
+</div></section>
+
+<section id="idiomas"><div class="wrap split">
+  <h2>Idiomas</h2>
+  <ul class="langs rv">
+    <li class="lang"><b>Español</b><span class="seg" role="img" aria-label="Nivel nativo, 5 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>Nativo</span></li>
+    <li class="lang"><b>Inglés</b><span class="seg" role="img" aria-label="Nivel C1, 4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span>C1 (CAE)</span></li>
+    <li class="lang"><b>Alemán</b><span class="seg" role="img" aria-label="Nivel básico, 1 de 5"><i class="on"></i><i></i><i></i><i></i><i></i></span><span>Básico</span></li>
+  </ul>
+</div></section>
+
+<section id="contacto"><div class="wrap split">
+  <h2>¿Hablamos?</h2>
+  <div class="rv">
+    <a class="mail" href="mailto:luisperezvelasco545@gmail.com">luisperezvelasco545@gmail.com</a>
+    <p class="lead">Si quieres comentar un proyecto, unas prácticas o una oportunidad, escríbeme. Mi código está en <a href="https://github.com/LuisPV05" target="_blank" rel="noopener">github.com/LuisPV05</a>.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Luis Pérez Velasco, Granada, España</div></footer>
+
 <script>
-const bar = document.getElementById('filters'), rows = document.querySelectorAll('#projects .row');
-bar.hidden = false;
-bar.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  bar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  rows.forEach(r => { r.hidden = !(b.dataset.f === 'all' || r.dataset.c === b.dataset.f); });
+/* ---------- proyectos ---------- */
+const CATS={all:'Todos',datos:'Datos',infra:'Infraestructura y seguridad',dev:'Desarrollo',prev:'Cursos anteriores'};
+const P=[
+['Predictive-Maintenance','https://github.com/LuisPV05/Predictive-Maintenance','datos','Proyecto personal','Predicción de la vida útil restante (RUL) de motores con el dataset NASA C-MAPSS. Feature engineering por motor, validación sin fuga de datos (GroupKFold), LightGBM y dashboard en Excel con alertas y KPIs para el jefe de taller.','RMSE 17.4',['Python','pandas','scikit-learn','LightGBM','Excel','FastAPI','GitHub Actions']],
+['Music-Pattern-Analysis','https://github.com/LuisPV05/Music-Patern-Analysis','datos','Proyecto personal','Análisis del Spotify Tracks Dataset: EDA, limpieza reproducible, análisis por género, clustering K-Means (k=8) con PCA y predicción de popularidad con Random Forest. Flujo completo con issues, ramas, PRs y release v1.0.0.','114.000 canciones, 114 géneros',['Python','pandas','scikit-learn','seaborn','scipy','Kaggle API']],
+['F1-Analysis','https://github.com/LuisPV05/F1-Analysis','datos','Proyecto personal','Análisis de carreras, temporadas y campeonatos de Fórmula 1 con FastF1 y Jolpica.','',['Python','FastF1','Jolpica']],
+['Suricata IDS','https://github.com/Carlitros20/suricata-ids-lab','infra','Servicios Web de Altas Prestaciones · 2025-26','IDS de red con Suricata sobre una granja web Docker (Nginx + 8×Apache), con reglas de detección propias y laboratorio de ataque con Kali Linux.','37 reglas propias',['Suricata','Docker','iptables','OpenSSL']],
+['SPSI Ataque LFSR','https://github.com/LuisPV05/SPSI-Ataque-LFSR','infra','Seguridad','Ataque a un LFSR con Berlekamp-Massey: cifrar un texto y recuperarlo conociendo solo unos bits del texto llano.','',['OpenSSL','Berlekamp-Massey']],
+['LuisMecánico','https://github.com/LuisPV05/LuisMecanico','dev','Infraestructura Virtual · 2026-27','Aplicación para gestionar citas en un taller mecánico, teniendo en cuenta la disponibilidad de recursos y la planificación de las operaciones.','',['Go']],
+['Dermallorente','https://github.com/JJ/Dermallorente','dev','Infraestructura Virtual · 2026-27','Aplicación para personas con dermatitis, psoriasis y similares: muestra el clima de Granada para elegir cuándo salir sin que les afecte.','',['Go']],
+['EleccionMasterAndalucia','https://github.com/LuisPV05/EleccionMasterAndalucia','dev','Infraestructura Virtual · Objetivo 2','Modelo de la elección de másteres en Andalucía.','',['Python']],
+['Kmer','https://github.com/LuisPV05/MP_Luis','prev','Metodología de la Programación · 2023-24','Prácticas de programación centradas en el procesamiento de secuencias de ADN mediante kmers.','',['C++']],
+['Irrgarten','https://github.com/LuisPV05/Irrgarten','prev','Programación y Diseño Orientado a Objetos · 2024-25','Proyecto de la asignatura de Programación y Diseño Orientado a Objetos.','',['Java']]
+];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const list=document.getElementById('list'),fil=document.getElementById('filters');
+let cur='all';
+
+function render(){
+  list.innerHTML='';
+  P.filter(p=>cur==='all'||p[2]===cur).forEach((p,i)=>{
+    const [course,year]=p[3].split(' · '),id='p'+i,li=document.createElement('li');
+    li.className='item';
+    li.innerHTML=`<button class="row" type="button" aria-expanded="false" aria-controls="${id}"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="name">${esc(p[0])}</span><span class="meta">${esc(course)}${year?'<br>'+esc(year):''}</span></button>`+
+    `<div class="panel" id="${id}" hidden><p>${esc(p[4])}</p>${p[5]?`<p class="k">${esc(p[5])}</p>`:''}<ul class="tags">${p[6].map(t=>`<li>${esc(t)}</li>`).join('')}</ul><a href="${p[1]}" target="_blank" rel="noopener">Abrir repositorio</a></div>`;
+    list.append(li);
+  });
+  toggle(list.querySelector('.row'),true);
+}
+function toggle(btn,force){
+  if(!btn)return;
+  const open=force??btn.getAttribute('aria-expanded')!=='true';
+  list.querySelectorAll('.row').forEach(b=>{b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true});
+  btn.setAttribute('aria-expanded',String(open));
+  document.getElementById(btn.getAttribute('aria-controls')).hidden=!open;
+}
+list.addEventListener('click',e=>{const b=e.target.closest('.row');if(b)toggle(b)});
+Object.entries(CATS).forEach(([k,v])=>{
+  const b=document.createElement('button');b.type='button';b.textContent=v;b.setAttribute('aria-pressed',k==='all');
+  b.onclick=()=>{cur=k;fil.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+  fil.append(b);
 });
+render();
+
+/* ---------- tema ---------- */
+const root=document.documentElement,tb=document.getElementById('theme');
+const label=()=>{tb.textContent=root.dataset.theme==='dark'?'Modo claro':'Modo oscuro'};
+label();
+tb.onclick=()=>{
+  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+  try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}
+  label();draw();
+};
+
+/* ---------- curva de degradación (ilustración) ---------- */
+const cv=document.getElementById('sig'),cx=cv.getContext('2d'),ro=document.getElementById('ro');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N=120,F=i=>.18+.75*Math.pow(i/(N-1),2.4);
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const D=Array.from({length:N},(_,i)=>F(i)+(rnd()-.5)*.07*(1+i/N*2));
+let CROSS=0;while(F(CROSS)<.85)CROSS++;
+let W=0,H=0,px=null,prog=reduce?1:0;
+const C=n=>getComputedStyle(root).getPropertyValue(n).trim();
+
+function size(){
+  const d=devicePixelRatio||1,b=cv.getBoundingClientRect();
+  W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);draw();
+}
+function draw(){
+  if(!W)return;
+  const ink=C('--ink'),mu=C('--ink-2'),ln=C('--line'),sg=C('--signal');
+  const L=14,R=14,T=24,B=24,w=W-L-R,h=H-T-B,X=i=>L+i/(N-1)*w,Y=v=>T+h-v*h;
+  cx.clearRect(0,0,W,H);cx.lineWidth=1;cx.strokeStyle=ln;cx.setLineDash([]);
+  for(let k=0;k<=4;k++){const y=Math.round(T+h*k/4)+.5;cx.beginPath();cx.moveTo(L,y);cx.lineTo(W-R,y);cx.stroke()}
+  cx.font='13px '+C('--font-body');cx.fillStyle=mu;cx.strokeStyle=mu;cx.setLineDash([2,4]);
+  cx.beginPath();cx.moveTo(L,Y(.85));cx.lineTo(W-R,Y(.85));cx.stroke();cx.fillText('umbral',L,Y(.85)-7);
+  const idx=px==null?Math.round(N*.55):Math.max(2,Math.min(N-1,Math.round((px-L)/w*(N-1))));
+  const k=Math.min(idx,Math.floor(prog*(N-1)));
+  cx.setLineDash([]);cx.strokeStyle=ink;cx.lineWidth=2;cx.beginPath();
+  for(let i=0;i<=k;i++)cx[i?'lineTo':'moveTo'](X(i),Y(D[i]));cx.stroke();
+  if(prog>=1){
+    cx.strokeStyle=sg;cx.setLineDash([6,5]);cx.beginPath();
+    for(let i=idx;i<N;i++)cx[i>idx?'lineTo':'moveTo'](X(i),Y(F(i)));cx.stroke();
+    cx.setLineDash([]);
+    if(CROSS>=idx){cx.fillStyle=sg;cx.beginPath();cx.arc(X(CROSS),Y(.85),5,0,7);cx.fill();cx.textAlign='right';cx.fillText('fallo previsto',X(CROSS)-10,Y(.85)+20);cx.textAlign='left'}
+    cx.strokeStyle=ink;cx.lineWidth=1;cx.beginPath();cx.moveTo(X(idx)+.5,T);cx.lineTo(X(idx)+.5,T+h);cx.stroke();
+    cx.fillStyle=ink;cx.beginPath();cx.arc(X(idx),Y(D[idx]),4,0,7);cx.fill();
+    ro.textContent='ciclo '+String(idx*2).padStart(3,'0');
+  }
+}
+cv.addEventListener('pointermove',e=>{px=e.clientX-cv.getBoundingClientRect().left;draw()});
+cv.addEventListener('pointerleave',()=>{px=null;draw()});
+new ResizeObserver(size).observe(cv);
+if(!reduce){const t0=performance.now();(function tick(t){prog=Math.min(1,(t-t0)/1600);draw();if(prog<1)requestAnimationFrame(tick)})(t0)}
+
+/* ---------- aparición y navegación activa ---------- */
+const rv=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  rv.forEach(el=>io.observe(el));
+  const links=[...document.querySelectorAll('nav a')];
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('main section').forEach(x=>so.observe(x));
+}else rv.forEach(el=>el.classList.add('in'));
 </script>
 </body>
 </html>
