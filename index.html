@@ -26,9 +26,6 @@ a{color:inherit;text-decoration:none}
 /* HUD */
 .brand{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));left:clamp(18px,4vw,40px);z-index:30;font-weight:800;letter-spacing:-.02em;font-size:1.1rem}
 .brand i{font-style:normal;color:var(--b)}
-.count{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:clamp(18px,4vw,40px);z-index:30;text-align:right;font:500 .72rem var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
-.count b{display:block;font:800 1.6rem/1 var(--f);color:var(--tx);letter-spacing:-.02em}
-.count b em{font-style:normal;color:var(--a)}
 .dock{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:30;display:flex;gap:2px;padding:6px;border-radius:999px;background:rgba(20,18,32,.62);backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--bd);max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
 .dock::-webkit-scrollbar{display:none}
 .dock .ind{position:absolute;top:6px;bottom:6px;left:0;border-radius:999px;background:linear-gradient(110deg,var(--a),var(--c));transition:transform .6s var(--ease),width .6s var(--ease);z-index:0}
@@ -36,7 +33,7 @@ a{color:inherit;text-decoration:none}
 .dock button:hover{color:var(--tx)}.dock button[aria-current=true]{color:#fff}
 /* panels */
 main{position:fixed;inset:0;z-index:5}
-.panel{position:absolute;inset:0;overflow-y:auto;padding:96px clamp(20px,6vw,90px) 110px;visibility:hidden;scrollbar-width:thin;scrollbar-color:var(--bd) transparent}
+.panel{position:absolute;inset:0;overflow-y:auto;padding:96px clamp(20px,6vw,90px) 130px;visibility:hidden;scrollbar-width:thin;scrollbar-color:var(--bd) transparent}
 .panel.on{visibility:visible}
 .pw{max-width:1180px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
 [data-in]{opacity:0;translate:0 46px;scale:.97}
@@ -47,7 +44,8 @@ main{position:fixed;inset:0;z-index:5}
 .w{display:inline-block;white-space:nowrap}
 .eyebrow{font:500 .76rem var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--b);margin-bottom:14px}
 h1,h2{font-weight:800;letter-spacing:-.04em;line-height:.95}
-h1{font-size:clamp(3rem,10.5vw,9rem)}
+h1{font-size:clamp(3rem,9vw,7.5rem)}
+#inicio{padding-bottom:clamp(170px,24vh,240px)}
 h2{font-size:clamp(2.2rem,6vw,5rem);margin-bottom:26px}
 .out{color:transparent;-webkit-text-stroke:2px var(--a);transition:color .4s}
 .out:hover{color:var(--a)}
@@ -62,14 +60,11 @@ h2{font-size:clamp(2.2rem,6vw,5rem);margin-bottom:26px}
 .hero{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:20px}
 .role{margin-top:22px;font:500 1rem var(--m);color:var(--mu)}
 .role b{color:var(--b);display:inline-block;min-width:11ch}
-.orbwrap{position:relative;display:grid;place-items:center;aspect-ratio:1}
-.orb{width:78%;aspect-ratio:1;background:conic-gradient(from 0deg,var(--a),var(--b),var(--c),var(--a));animation:morph 9s ease-in-out infinite,spin 22s linear infinite;box-shadow:0 0 120px -10px var(--c)}
-.orbwrap .lp{position:absolute;font-weight:800;font-size:clamp(3rem,7vw,6rem);letter-spacing:-.05em;mix-blend-mode:overlay}
-.orbit{position:absolute;inset:0;animation:spin 16s linear infinite}
-.orbit span{position:absolute;left:50%;top:-2%;translate:-50% 0;padding:6px 12px;border-radius:99px;background:rgba(11,10,18,.7);border:1px solid var(--bd);font:500 .72rem var(--m);animation:spin 16s linear infinite reverse}
-.orbit:nth-of-type(3){animation-duration:24s;animation-direction:reverse;inset:6%}.orbit:nth-of-type(3) span{animation-duration:24s;animation-direction:normal}
-.marq{position:fixed;left:0;right:0;bottom:86px;overflow:hidden;white-space:nowrap;z-index:4;pointer-events:none;opacity:.5}
-.marq div{display:inline-block;font:800 clamp(2rem,5vw,4rem) var(--f);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px var(--mu);animation:mq 40s linear infinite}
+.orbwrap{position:relative;display:grid;place-items:center;aspect-ratio:1;width:100%;max-width:440px;justify-self:center}
+.halo{position:absolute;width:88%;aspect-ratio:1;background:conic-gradient(from 0deg,var(--a),var(--b),var(--c),var(--a));animation:morph 9s ease-in-out infinite reverse,spin 18s linear infinite;filter:blur(26px);opacity:.75}
+.photo{position:relative;width:76%;aspect-ratio:1;object-fit:cover;border:4px solid rgba(255,255,255,.9);animation:morph 9s ease-in-out infinite;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.marq{position:fixed;left:0;right:0;bottom:78px;overflow:hidden;white-space:nowrap;z-index:4;pointer-events:none;opacity:.5;transition:opacity .8s}
+.marq div{display:inline-block;font:800 clamp(1.6rem,3.6vw,3rem) var(--f);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px var(--mu);animation:mq 40s linear infinite}
 @keyframes mq{to{transform:translateX(-50%)}}
 @keyframes spin{to{rotate:360deg}}
 @keyframes morph{50%{border-radius:42% 58% 38% 62%/60% 42% 58% 40%}0%,100%{border-radius:60% 40% 55% 45%/50% 60% 40% 50%}}
@@ -123,7 +118,6 @@ h2{font-size:clamp(2.2rem,6vw,5rem);margin-bottom:26px}
 <body>
 <canvas id="bg" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
 <a class="brand" href="#inicio">luis<i>.</i>pv05</a>
-<div class="count" aria-live="polite"><span id="cname">Inicio</span><b><em id="cnum">01</em> / 06</b></div>
 
 <main id="main">
 <section class="panel" id="inicio"><div class="pw"><div class="hero">
@@ -134,8 +128,7 @@ h2{font-size:clamp(2.2rem,6vw,5rem);margin-bottom:26px}
     <p class="lead" style="margin-top:14px" data-in>Programación, infraestructura y sistemas, y cada vez más análisis de datos.</p>
     <div class="btns" data-in><a class="btn p" href="#proyectos" data-go="3">Ver proyectos →</a><a class="btn" href="https://github.com/LuisPV05" target="_blank" rel="noopener">GitHub</a><a class="btn" href="mailto:luisperezvelasco545@gmail.com">Email</a></div>
   </div>
-  <div class="orbwrap" data-in aria-hidden="true"><div class="orb"></div><div class="lp">LP</div>
-    <div class="orbit"><span>Python</span></div><div class="orbit"><span>Docker</span></div><div class="orbit"><span>Go</span></div></div>
+  <div class="orbwrap" data-in><div class="halo" aria-hidden="true"></div><img class="photo" src="https://github.com/LuisPV05.png" alt="Luis Pérez Velasco" width="460" height="460"></div>
 </div></div></section>
 
 <section class="panel" id="sobre-mi"><div class="pw">
@@ -254,7 +247,7 @@ const T={
 function swap(n){panels[cur].classList.remove('on');cur=n;const p=panels[n];p.classList.add('on');p.scrollTop=0;
  const r=document.documentElement.style;['--a','--b','--c'].forEach((v,i)=>r.setProperty(v,PAL[n][i]));
  btns.forEach((b,i)=>b.setAttribute('aria-current',i==n));moveInd();
- $('#cname').textContent=NAMES[n];$('#cnum').textContent='0'+(n+1);history.replaceState(null,'','#'+p.id)}
+ $('.marq').style.opacity=n==0?'':'0';history.replaceState(null,'','#'+p.id)}
 async function go(n,e){
  if(busy||n===cur||n<0||n>5)return;busy=true;
  if(RM){swap(n);busy=false;return}
@@ -267,7 +260,7 @@ async function go(n,e){
  await run(t.els,t.o,t.d,t.s);veil.innerHTML='';busy=false}
 /* ---- entrada ---- */
 const hash=panels.findIndex(p=>'#'+p.id==location.hash);
-requestAnimationFrame(()=>{cur=Math.max(0,hash);panels[cur].classList.add('on');const r=document.documentElement.style;['--a','--b','--c'].forEach((v,i)=>r.setProperty(v,PAL[cur][i]));btns[cur].setAttribute('aria-current',true);moveInd();$('#cname').textContent=NAMES[cur];$('#cnum').textContent='0'+(cur+1)});
+requestAnimationFrame(()=>{cur=Math.max(0,hash);panels[cur].classList.add('on');const r=document.documentElement.style;['--a','--b','--c'].forEach((v,i)=>r.setProperty(v,PAL[cur][i]));btns[cur].setAttribute('aria-current',true);moveInd();$('.marq').style.opacity=cur==0?'':'0'});
 addEventListener('resize',moveInd);
 /* ---- input: rueda, teclado, táctil ---- */
 let wl=0;
