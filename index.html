@@ -26,18 +26,24 @@ h1{font-size:clamp(3.2rem,13vw,12rem);line-height:.95}h1 span{display:block}h1 s
 #contacto .mail{font-size:clamp(1.1rem,4vw,2.8rem);font-weight:800;overflow-wrap:anywhere}
 #wipe{position:fixed;inset:0;z-index:8;display:flex;pointer-events:none}#wipe i{flex:1;transform:scaleY(0);background:#2c6270}#wipe i:nth-child(even){background:#3a7462}
 @media(max-width:700px){#card{top:auto;bottom:108px;max-height:38%;padding:12px}#card h3{font-size:1.15rem}#pins button{padding:1px 6px;font-size:.65rem}#pins span{display:none}#tools button{padding:6px 11px;font-size:.8rem}}
+.scr{opacity:0;transform:translateY(7vh) scale(.97);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1),visibility .8s}.scr.up{transform:translateY(-7vh) scale(.97)}.scr.on{opacity:1;transform:none}
+#inicio .row{justify-content:flex-start}
+#card{width:min(420px,calc(100% - 24px));background:linear-gradient(160deg,#17373ffa,#10282fee)}#card h3{font-size:1.9rem}#card .chips{display:flex;flex-wrap:wrap;gap:6px}#card .chips small{border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+#demo{position:absolute;z-index:1;right:0;top:0;width:58%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity .8s;-webkit-mask:linear-gradient(90deg,transparent,#000 70%);mask:linear-gradient(90deg,transparent,#000 70%)}#demo.bg{opacity:.45}#demo.live{opacity:1;pointer-events:auto;-webkit-mask:none;mask:none;width:100%;z-index:2}
+#tech{overflow:hidden;padding-inline:0}#tech h2,#tech>p{padding:0 clamp(16px,5vw,64px)}#view{overflow-x:auto;scrollbar-width:none;display:flex;gap:48px;padding:8px clamp(16px,5vw,64px)}#view h3{color:var(--g);margin-bottom:14px}#view .cards{display:flex;gap:12px}
+.tc{width:190px;padding:20px 14px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,#21505a,#17373f);text-align:center;transition:transform .3s}.tc:hover{transform:translateY(-8px)}.tc .logo{width:90px;margin:0 auto 12px}.tc small{color:var(--b);display:block}
+@media(max-width:700px){#demo{width:100%}#demo.bg{opacity:0}}
 </style></head><body>
 <nav aria-label="Secciones"></nav>
 <main>
 <section class="scr on" id="inicio"><h1><span>Luis Pérez</span><span>Velasco</span></h1>
 <p>Estudiante de último curso de Ingeniería Informática en la Universidad de Granada, con Mención en Tecnologías de la Información. Me muevo entre la programación, los sistemas y los datos.</p>
 <div class="row"><button class="btn p" data-go="1">Recorrer mi CV</button><a class="btn" href="https://github.com/LuisPV05">GitHub</a></div></section>
-<section class="scr" id="circuito" aria-label="Mapa de proyectos en el circuito de Zandvoort"><div id="map" aria-hidden="true"></div><div id="pins"></div><div id="card"></div>
+<section class="scr" id="circuito" aria-label="Mapa de proyectos en el circuito de Zandvoort"><div id="map" aria-hidden="true"></div><div id="pins"></div><iframe id="demo" title="Demo en vivo"></iframe><div id="card"></div>
 <div id="tools"><button id="play">Pausa</button><button id="all">Vista aérea</button><button id="back">← Anterior</button><button id="fwd">Siguiente →</button></div><div id="time"></div></section>
-<section class="scr" id="tech"><h2>Tecnologías que uso</h2><div id="view" tabindex="0" aria-label="Galería de tecnologías: arrastra o usa las flechas"></div>
-<div class="row"><button id="tl" aria-label="Tecnología anterior">←</button><span id="count" aria-live="polite"></span><button id="tr" aria-label="Tecnología siguiente">→</button></div></section>
-<section class="scr" id="contacto"><h2>¿Hablamos?</h2><p>Para comentar un proyecto, unas prácticas o una oportunidad.</p><a class="mail" href="mailto:luisperezvelasco545@gmail.com">luisperezvelasco545@gmail.com</a><div class="row"><a class="btn p" href="https://github.com/LuisPV05">github.com/LuisPV05</a><button data-go="0">Volver al inicio</button></div></section>
-</main><div id="wipe"><i></i><i></i><i></i><i></i><i></i></div>
+<section class="scr" id="tech"><h2>Tecnologías que uso</h2><div id="view" tabindex="0" aria-label="Tecnologías por categoría"></div><p>Mueve el ratón a los lados (o desliza) para recorrerlas.</p></section>
+<section class="scr" id="contacto"><h2>¿Hablamos?</h2><p>Para comentar un proyecto, unas prácticas o una oportunidad.</p><a class="mail" href="mailto:luisperezvelasco545@gmail.com">luisperezvelasco545@gmail.com</a><div class="row"><a class="btn p" href="https://github.com/LuisPV05">github.com/LuisPV05</a><button id="copy">Copiar correo</button><a class="btn" href="https://github.com/LuisPV05?tab=repositories">Todos mis repos</a><button data-go="0">Volver al inicio</button></div></section>
+</main>
 <template id="certs"><ul class="certs"><li><a href="https://www.credly.com/badges/a8804ed3-6454-4756-8008-5f2527f52ed8/public_url"><b>Data Analysis and Insights</b><small>IBM SkillsBuild</small></a></li><li><a href="https://www.credly.com/badges/3289d890-e3e3-433e-9d8e-85e32058f2cb/public_url"><b>Data Fundamentals</b><small>IBM SkillsBuild</small></a></li><li><a href="https://learn.microsoft.com/api/achievements/share/es-es/LuisPerez-8971/DHTL5XDJ?sharingId=A37419E4C58EF9B0"><b>Introducción al análisis de datos</b><small>Microsoft Learn</small></a></li><li><a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=a8a5e95a-ddc7-48d9-b7e7-18a6fa57c5bf&"><b>MATLAB Onramp</b><small>MathWorks</small></a></li><li><a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=bab09ac9-419f-4df5-b1c8-6c3e22455b94&"><b>Simulink Onramp</b><small>MathWorks</small></a></li><li><a href="https://github.com/LuisPV05/LuisPV05/blob/main/certificados/GitHub-Foundations.pdf"><b>GitHub Foundations (preparación)</b><small>DataCamp</small></a></li></ul></template>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script type="module">
@@ -45,10 +51,8 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],g=
 // ---- secciones con transición
 const scr=all('.scr'),names=['Inicio','Circuito','Tecnologías','Contacto'];let at=0,busy=false;
 names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.dataset.go=i;$('nav').append(b)});
-function swap(i){scr[at].classList.remove('on');at=i;scr[i].classList.add('on');scr[i].scrollTop=0;all('nav button').forEach((b,j)=>b.setAttribute('aria-current',j==i));if(i==1)enterMap()}
-function go(i){if(busy||i==at||i<0||i>3)return;if(!anim)return swap(i);busy=true;const down=i>at;
-g.timeline({onComplete:()=>busy=false}).set('#wipe i',{transformOrigin:down?'bottom':'top'}).to('#wipe i',{scaleY:1,duration:.45,stagger:.06,ease:'power3.inOut'}).add(()=>swap(i)).set('#wipe i',{transformOrigin:down?'top':'bottom'}).to('#wipe i',{scaleY:0,duration:.45,stagger:.06,ease:'power3.inOut'}).from(scr[i].querySelectorAll('h1 span,h2,p,.row,.mail'),{y:60,opacity:0,stagger:.08,clearProps:'all'},'<.15')}
-all('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));swap(0);
+function go(i){if(busy||i<0||i>3)return;busy=true;setTimeout(()=>busy=false,700);at=i;scr.forEach((s,j)=>{s.classList.toggle('on',j==i);s.classList.toggle('up',j<i)});all('nav button').forEach((b,j)=>b.setAttribute('aria-current',j==i));if(i==1)enterMap();else $('#demo')?.classList.remove('live')}
+all('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));all('nav button')[0].setAttribute('aria-current',true);
 if(anim)g.timeline().from('h1 span',{yPercent:60,opacity:0,stagger:.2,duration:1,ease:'power4.out'}).from('#inicio p,#inicio .row,nav',{opacity:0,y:30,stagger:.15},'-=.4');
 let lock=0;const edge=d=>{const s=scr[at];return d>0?s.scrollTop+s.clientHeight>=s.scrollHeight-4:s.scrollTop<4};
 addEventListener('wheel',e=>{if(e.target.closest('#card'))return;const d=Math.sign(e.deltaY);if(Math.abs(e.deltaY)<15||!edge(d))return;const n=Date.now();if(n-lock>500)go(at+d);lock=n},{passive:true});
@@ -57,16 +61,15 @@ addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],dy=t0.
 // ---- galería de tecnologías
 const D='https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/';
 const T=[['Python','python','Datos, modelos predictivos y visión'],['pandas','pandas','Limpieza y análisis de datos'],['scikit-learn','scikitlearn','Clustering y predicción'],['LightGBM','','Vida útil de turbofanes'],['FastAPI','fastapi','API web de predicción'],['Blender','blender','Imágenes sintéticas y modelos 3D'],['MATLAB','matlab','MATLAB y Simulink'],['MongoDB','mongodb','Bases de datos'],['Go','go','Aplicaciones de Infraestructura Virtual','-original-wordmark'],['Java','java','Diseño orientado a objetos'],['C++','cplusplus','Procesado de ADN con kmers'],['TypeScript','typescript','Lenguajes'],['HTML5','html5','Web'],['Linux','linux','Sistemas'],['Docker','docker','Granja web y laboratorios'],['Nginx','nginx','Balanceo de la granja web'],['Apache','apache','Servidores web'],['Git','git','Ramas, PRs y releases'],['GitHub Actions','githubactions','Integración continua'],['Suricata','','Detección de intrusos'],['OpenSSL','','Cifrado y criptoanálisis'],['iptables','','Cortafuegos'],['Wireshark','','Análisis de tráfico'],['Nmap','','Exploración de redes'],['Cisco Packet Tracer','','Simulación de redes']];
-$('#view').innerHTML=T.map(([n,i,d,s])=>`<article class="slide"><div class="logo">${i?`<img src="${D}${i}/${i}${s||'-original'}.svg" alt="" draggable="false">`:n.slice(0,2)}</div><h3>${n}</h3><small>${d}</small></article>`).join('');
-const sl=all('.slide'),pos={v:0};let sel=0,drag=null;
-function lay(){const w=Math.min(300,innerWidth*.68)+18;sl.forEach((e,i)=>{const d=i-pos.v,a=Math.abs(d);e.style.transform=`translateX(${d*w}px) scale(${Math.max(.7,1-a*.12)}) perspective(900px) rotateY(${Math.max(-1,Math.min(1,d))*-24}deg)`;e.style.opacity=Math.max(0,1-a*.3);e.style.visibility=a>3.5?'hidden':'';e.style.zIndex=50-Math.round(a)})}
-function pick(i){sel=Math.max(0,Math.min(T.length-1,i));$('#count').textContent=`${sel+1} / ${T.length}`;sl.forEach((e,j)=>e.ariaHidden=j!=sel);if(anim)g.to(pos,{v:sel,duration:.7,ease:'power3.out',onUpdate:lay,overwrite:true});else{pos.v=sel;lay()}}
-const V=$('#view');V.onpointerdown=e=>{g?.killTweensOf(pos);drag={x:e.clientX,v:pos.v};V.setPointerCapture(e.pointerId)};
-V.onpointermove=e=>{if(drag){pos.v=drag.v-(e.clientX-drag.x)/240;lay()}};
-V.onpointerup=V.onpointercancel=e=>{if(!drag)return;const d=e.clientX-drag.x;let i=Math.round(pos.v);if(i==Math.round(drag.v)&&Math.abs(d)>40)i-=Math.sign(d);drag=null;pick(i)};
-$('#tl').onclick=()=>pick(sel-1);$('#tr').onclick=()=>pick(sel+1);addEventListener('resize',lay);pick(0);
+const C={'Datos':'Python,pandas,scikit-learn,LightGBM,FastAPI,MATLAB,MongoDB','Redes y seguridad':'Wireshark,Nmap,iptables,Suricata,OpenSSL,Cisco Packet Tracer','Infraestructura y sistemas':'Linux,Docker,Nginx,Apache,Git,GitHub Actions','Lenguajes':'Python,Go,Java,C++,TypeScript,HTML5'};
+const card=n=>{const[,i,d,s]=T.find(x=>x[0]==n);return`<article class="tc"><div class="logo">${i?`<img src="${D}${i}/${i}${s||'-original'}.svg" alt="">`:n.slice(0,2)}</div><b>${n}</b><small>${d}</small></article>`};
+const V=$('#view');V.innerHTML=Object.entries(C).map(([c,l])=>`<div><h3>${c}</h3><div class="cards">${l.split(',').map(card).join('')}</div></div>`).join('');
+let vel=0;V.onpointermove=e=>{if(e.pointerType=='mouse'){const x=e.clientX/innerWidth*2-1;vel=Math.abs(x)<.25?0:(x-Math.sign(x)*.25)*18}};V.onpointerleave=()=>vel=0;
+V.addEventListener('wheel',e=>{e.stopPropagation();V.scrollLeft+=e.deltaY+e.deltaX},{passive:true});
+(function pan(){requestAnimationFrame(pan);if(vel)V.scrollLeft+=vel})();
+$('#copy').onclick=e=>navigator.clipboard.writeText('luisperezvelasco545@gmail.com').then(()=>e.target.textContent='Copiado');
 // ---- circuito: paradas
-const gh=(t,d,s,r)=>[t,`<p>${d}</p><p><small>${s}</small></p><a class="btn p" href="${r[0]=='h'?r:U+r}">Ver en GitHub</a>`];
+const gh=(t,d,s,r)=>[t,`<p>${d}</p><p class="chips">${s.split(' · ').map(x=>`<small>${x}</small>`).join('')}</p><a class="btn p" href="${r[0]=='h'?r:U+r}">Ver en GitHub</a>`];
 const S=[
 [6,'Kart Anatomy',...gh('Kart Anatomy','Visor 3D que estima el efecto de cada pieza del setup. Prototipo académico sin calibrar.','Python · Blender · JavaScript','Kart-Anatomy')],
 [16,'Datos sintéticos',...gh('Synthetic Data Blender','Detector de dados entrenado con renders: 89 % contando puntos en 15 fotos reales.','Blender · YOLO','synthetic-data-blender')],
@@ -83,17 +86,21 @@ const S=[
 [101,'Idiomas','Idiomas que hablo','<p>Español: nativo<br>Inglés: C1 Advanced (CAE), Cambridge<br>Alemán: básico</p>'],
 [111,'Formación','Formación y certificaciones','<p>Ingeniería Informática, UGR (último curso), Mención en TI.</p>'+$('#certs').innerHTML]];
 const Z=[[4.540491,52.388408],[4.542096,52.390776],[4.542706,52.391645],[4.542844,52.391741],[4.543031,52.391795],[4.543235,52.391811],[4.543424,52.391787],[4.543602,52.391713],[4.543726,52.39162],[4.543792,52.391504],[4.543797,52.391375],[4.54362,52.391124],[4.543111,52.390368],[4.542947,52.390016],[4.542881,52.389649],[4.542916,52.389305],[4.542863,52.389165],[4.542738,52.389071],[4.542488,52.388947],[4.542219,52.388882],[4.541476,52.388705],[4.541285,52.388617],[4.541233,52.388487],[4.541226,52.38837],[4.541303,52.388251],[4.541447,52.388166],[4.541627,52.388121],[4.541903,52.388125],[4.543264,52.38839],[4.543896,52.388462],[4.544441,52.388473],[4.544923,52.388451],[4.545379,52.388404],[4.545704,52.388343],[4.546236,52.388274],[4.546727,52.388248],[4.547075,52.388292],[4.547494,52.388359],[4.547998,52.388514],[4.54859,52.38875],[4.548991,52.388866],[4.549348,52.388929],[4.549819,52.388961],[4.55019,52.388956],[4.551737,52.388898],[4.552094,52.388848],[4.552425,52.388747],[4.55266,52.388624],[4.552811,52.388493],[4.552958,52.388343],[4.553036,52.38817],[4.553061,52.387987],[4.553033,52.387808],[4.552947,52.387626],[4.552761,52.387428],[4.55205,52.386836],[4.551788,52.386573],[4.551194,52.38579],[4.550909,52.385729],[4.550557,52.385704],[4.55022,52.385714],[4.549823,52.385755],[4.549411,52.385841],[4.54897,52.38597],[4.548533,52.38616],[4.548263,52.386343],[4.548214,52.386455],[4.548257,52.386573],[4.548425,52.386721],[4.548665,52.386815],[4.549018,52.386894],[4.549621,52.386952],[4.550202,52.387041],[4.550732,52.387165],[4.551025,52.387291],[4.551136,52.387442],[4.551151,52.387607],[4.551056,52.387771],[4.550811,52.38792],[4.550591,52.387967],[4.549448,52.388052],[4.548297,52.38805],[4.547074,52.38796],[4.54604,52.387801],[4.5454,52.387678],[4.544694,52.387518],[4.544019,52.387343],[4.543469,52.387144],[4.543267,52.387091],[4.543123,52.387108],[4.542988,52.387222],[4.542844,52.387388],[4.542646,52.387463],[4.542392,52.387469],[4.542144,52.387398],[4.542012,52.387289],[4.541951,52.387172],[4.542012,52.386934],[4.542566,52.38496],[4.542578,52.384828],[4.542517,52.384693],[4.542419,52.384579],[4.542324,52.384506],[4.542089,52.384409],[4.541838,52.384374],[4.540774,52.384363],[4.540557,52.38437],[4.540241,52.3844],[4.539914,52.384465],[4.539645,52.38454],[4.539287,52.384712],[4.539054,52.384902],[4.538895,52.385065],[4.538779,52.385285],[4.538742,52.385478],[4.538775,52.385793],[4.538873,52.386017],[4.540408,52.38829],[4.540491,52.388408]],k=Math.cos(Z[0][1]*Math.PI/180),xs=Z.map(p=>p[0]*k),ys=Z.map(p=>p[1]),mid=a=>(Math.max(...a)+Math.min(...a))/2,sc=100/(Math.max(...xs)-Math.min(...xs)),P=Z.map((p,i)=>[(xs[i]-mid(xs))*sc,(mid(ys)-ys[i])*sc]);
-const view={x:0,z:0,d:1,a:0,h:1.5};let cur=-1,playing=!RM,el=0,entered=false,size=()=>{};
+const view={x:0,z:0,d:1,a:0,h:1.5};const D3=[],A=S.map(s=>{const p=P[s[0]],r=Math.hypot(...p)||1;return[p[0]*(1+7/r),p[1]*(1+7/r)]});
+for(let n=0;n<80;n++)A.forEach((a,i)=>A.forEach((b,j)=>{const x=a[0]-b[0],z=a[1]-b[1],d=Math.hypot(x,z);if(i!=j&&d<11){const m=(11-d)/2/(d||1);a[0]+=x*m;a[1]+=z*m;b[0]-=x*m;b[1]-=z*m}}));
+let cur=-1,playing=!RM,el=0,entered=false,size=()=>{};
 S.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`${i+1}<span> · ${s[1]}</span>`;b.ariaLabel=s[2];b.onclick=()=>show(i);$('#pins').append(b)});
 function show(i){cur=i<0?-1:i%S.length;el=0;const s=S[cur];
 $('#card').innerHTML=s?`<small>Curva ${cur+1} de ${S.length}</small><h3>${s[2]}</h3>${s[3]}`:`<small>Circuito de Zandvoort</small><h3>Mi CV en ${S.length} curvas</h3><p>Proyectos, tecnologías, idiomas y formación. El recorrido avanza solo; pulsa en el mapa para pasar o elige una curva.</p>`;
 all('#pins button').forEach((b,j)=>b.setAttribute('aria-current',j==cur));
-const to=s?{x:P[s[0]][0],z:P[s[0]][1],d:38,a:view.a+.7,h:.75}:{x:0,z:0,d:150,a:Math.round(view.a/(2*Math.PI))*2*Math.PI,h:1.5};
+const dm=$('#demo');dm.classList.remove('live','bg');if(cur==0){if(!dm.src)dm.src='https://luispv05.github.io/Kart-Anatomy/';dm.classList.add('bg');const b=document.createElement('button');b.className='btn';b.textContent='Usar la web aquí';b.onclick=()=>{setPlay(false);b.textContent=dm.classList.toggle('live')?'Volver al 3D':'Usar la web aquí'};$('#card').append(' ',b)}
+D3.forEach((o,j)=>o.visible=cur<0||j==cur);
+const to=s?{x:A[cur][0],z:A[cur][1],d:19,a:view.a+.5,h:.45}:{x:0,z:0,d:150,a:Math.round(view.a/(2*Math.PI))*2*Math.PI,h:1.5};
 if(anim){g.to(view,{...to,duration:2,ease:'power2.inOut',overwrite:true});g.fromTo('#card',{x:-40,opacity:0},{x:0,opacity:1,duration:.6})}else Object.assign(view,to)}
 function enterMap(){size();if(!entered){entered=true;show(-1)}}
 const setPlay=v=>{playing=v;$('#play').textContent=v?'Pausa':'Reproducir'};setPlay(playing);
 $('#play').onclick=()=>setPlay(!playing);$('#all').onclick=()=>{setPlay(false);show(-1)};$('#fwd').onclick=()=>show(cur+1);$('#back').onclick=()=>show(cur<1?S.length-1:cur-1);
-addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1,ArrowDown:'n',PageDown:'n',ArrowUp:'p',PageUp:'p'}[e.key];if(!d)return;if(d=='n')go(at+1);else if(d=='p')go(at-1);else if(at==1)show(d>0?cur+1:cur<1?S.length-1:cur-1);else if(at==2)pick(sel+d)});
+addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1,ArrowDown:'n',PageDown:'n',ArrowUp:'p',PageUp:'p'}[e.key];if(!d)return;if(d=='n')go(at+1);else if(d=='p')go(at-1);else if(at==1)show(d>0?cur+1:cur<1?S.length-1:cur-1);else if(at==2)$('#view').scrollBy({left:d*300,behavior:'smooth'})});
 let last=performance.now(),hold=false;$('#card').onpointerenter=()=>hold=true;$('#card').onpointerleave=()=>hold=false;
 (function tick(t){requestAnimationFrame(tick);const dt=Math.min((t-last)/1000,.05);last=t;if(at!=1||!playing||hold||document.hidden||$('#card:focus-within'))return;el+=dt;const dur=cur<0?4:7;$('#time').style.transform=`scaleX(${el/dur})`;view.a+=dt*.03;if(el>=dur)show(cur+1)})(last);
 // ---- mapa 3D
@@ -102,18 +109,14 @@ const box=$('#map'),ren=new T3.WebGLRenderer({antialias:true});ren.setPixelRatio
 const sc3=new T3.Scene();sc3.background=new T3.Color('#4d7f68');const cam=new T3.PerspectiveCamera(42,1,.5,1500);
 const sun=new T3.DirectionalLight('#fff6e8',1.8);sun.position.set(-40,80,30);sc3.add(sun,new T3.HemisphereLight('#d8ecf2','#35584a',1.6));
 const add=(geo,c,x=0,y=0,z=0)=>{const m=new T3.Mesh(geo,new T3.MeshStandardMaterial({color:c,roughness:1}));m.position.set(x,y,z);sc3.add(m);return m};
-const curve=new T3.CatmullRomCurve3(P.slice(0,-1).map(p=>new T3.Vector3(p[0],0,p[1])),true,'centripetal');
-for(const[r,c,y]of[[2.3,'#c9d8c4',-.25],[1.9,'#6a93a8',-.1],[1.3,'#374f59',.05]]){const m=add(new T3.TubeGeometry(curve,600,r,8,true),c,0,y);m.scale.y=.12}
-add(new T3.BoxGeometry(300,1,800),'#5f93ab',-222,-1);add(new T3.BoxGeometry(14,1,800),'#c8c3a4',-65,-1.2);
-const line=curve.getSpacedPoints(300),sphere=new T3.IcosahedronGeometry(1,1),cone=new T3.ConeGeometry(1,2.4,7);let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
-for(let i=0;i<700;i++){const x=rnd()*220-55,z=rnd()*180-90;if(line.some(p=>(p.x-x)**2+(p.z-z)**2<22))continue;if(i%3){const m=add(cone,i%2?'#3d6e58':'#467a60',x,.8,z);m.scale.setScalar(.6+rnd()*.7)}else{const m=add(sphere,'#6d9c7c',x,-.5,z);m.scale.set(2+rnd()*4,.8+rnd(),2+rnd()*4)}}
-for(const i of[2,110,114]){const p=P[i];add(new T3.BoxGeometry(2.5,2,9),'#d5e2dc',p[0]-5,1,p[1]).rotation.y=.4}
+const{GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js/+esm');
+new GLTFLoader().load('circuito.glb',g3=>{sc3.add(g3.scene);S.forEach((s,i)=>{const o=g3.scene.getObjectByName('d'+i);o.position.set(A[i][0],0,A[i][1]);o.visible=cur<0||i==cur;o.scale.setScalar(cur<0?1:1);D3[i]=o})},undefined,e=>console.error('No carga circuito.glb',e));
 size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w)return;ren.setSize(w,h);cam.aspect=w/h;w>700?cam.setViewOffset(w,h,-180,0,w,h):cam.setViewOffset(w,h,0,h*.2,w,h);cam.updateProjectionMatrix()};new ResizeObserver(size).observe(box);
-let press=null;box.onpointerdown=e=>{press={x:e.clientX,x0:e.clientX,y0:e.clientY};box.setPointerCapture(e.pointerId)};
-box.onpointermove=e=>{if(press){view.a-=(e.clientX-press.x)*.006;press.x=e.clientX}};
+let press=null;box.onpointerdown=e=>{press={y:e.clientY,x:e.clientX,x0:e.clientX,y0:e.clientY};box.setPointerCapture(e.pointerId)};
+box.onpointermove=e=>{if(press){view.a-=(e.clientX-press.x)*.006;press.x=e.clientX;view.h=Math.max(.15,Math.min(1.5,view.h+(e.clientY-press.y)*.004));press.y=e.clientY}};
 box.onpointerup=e=>{if(press&&Math.hypot(e.clientX-press.x0,e.clientY-press.y0)<6)show(cur+1);press=null};
-const v=new T3.Vector3();ren.setAnimationLoop(()=>{if(at!=1)return;const far=view.d*Math.max(1,.95/cam.aspect);
+const v=new T3.Vector3();ren.setAnimationLoop(ms=>{if(at!=1)return;if(!RM&&cur>=0&&D3[cur])D3[cur].rotation.y=Math.sin(ms/1800)*.5;const used=[];const far=view.d*Math.max(1,.95/cam.aspect);
 cam.position.set(view.x+Math.sin(view.a)*far*Math.cos(view.h),far*Math.sin(view.h),view.z+Math.cos(view.a)*far*Math.cos(view.h));cam.lookAt(view.x,0,view.z);cam.updateMatrixWorld();
-all('#pins button').forEach((b,i)=>{const p=P[S[i][0]];v.set(p[0],2,p[1]).project(cam);b.style.transform=`translate(${(v.x+1)/2*box.clientWidth}px,${(1-v.y)/2*box.clientHeight}px) translate(-50%,-100%)`});ren.render(sc3,cam)})
+all('#pins button').forEach((b,i)=>{b.hidden=cur>=0&&i!=cur;if(b.hidden)return;v.set(A[i][0],cur<0?3:6,A[i][1]).project(cam);const x=(v.x+1)/2*box.clientWidth;let y=(1-v.y)/2*box.clientHeight;const w=b.offsetWidth+6;while(used.some(u=>Math.abs(u[0]-x)<(u[2]+w)/2&&Math.abs(u[1]-y)<28))y+=28;used.push([x,y,w]);b.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`});ren.render(sc3,cam)})
 }catch(e){console.error('Sin escena 3D',e)}
 </script></body></html>
