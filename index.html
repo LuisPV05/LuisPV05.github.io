@@ -4,7 +4,7 @@
 <title>Luis Pérez Velasco · Datos e Infraestructura</title>
 <meta name="description" content="Portfolio de Luis Pérez Velasco, estudiante de Ingeniería Informática en la UGR: ciencia de datos, infraestructura, redes y seguridad.">
 <link rel="icon" href="https://github.com/LuisPV05.png">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fff;--alt:#eef1f6;--tx:#0d1422;--mu:#4c566b;--line:#d5dbe6;--ac:#1d43d8;--on:#fff;--hot:#ffd21f}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c111c;--alt:#131a29;--tx:#edf1fa;--mu:#a3aec4;--line:#29334a;--ac:#8aa4ff;--on:#0c111c}}
@@ -39,16 +39,137 @@ footer{background:#1d43d8;color:#fff;padding-bottom:env(safe-area-inset-bottom,0
 footer .mail{font:800 clamp(1.5rem,4.5vw,3.4rem)/1.2 'Barlow Condensed',sans-serif;overflow-wrap:anywhere}footer a:focus-visible{outline-color:#fff}
 @media(max-width:800px){.hero,.feat,.two,.rows a{grid-template-columns:1fr}.hero img{width:180px;order:-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><style>
+:root{color-scheme:dark;--bg:#050506;--alt:#0d0e12;--tx:#f2efe9;--mu:#a9a49c;--line:#2a2b31;--ac:#35f0a0;--on:#050506}
+h1,h2,h3,footer .mail{font-family:'Big Shoulders Display','Barlow Condensed',sans-serif!important}
+header{position:fixed;left:0;right:0;background:rgba(5,5,6,.6);backdrop-filter:blur(10px);border:0}
+#inicio{position:relative;height:100svh;min-height:640px;padding:0;overflow:hidden}
+#gl{position:absolute;inset:0;touch-action:pan-y}#gl canvas{display:block}
+#inicio .w{position:relative;height:100%;display:flex;flex-direction:column;padding-top:84px;padding-bottom:28px;pointer-events:none}
+.who{color:var(--mu);font-weight:600}
+#title{font-size:clamp(4.6rem,17vw,15rem);white-space:nowrap;text-shadow:0 0 60px color-mix(in srgb,var(--ac) 45%,transparent)}
+#title span{display:inline-block;animation:in .9s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes in{from{opacity:0;transform:translateY(45%);filter:blur(12px)}}
+#info{margin-top:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:20px 48px;align-items:end;text-shadow:0 1px 12px #000}
+#info .btn,.ctl button{pointer-events:auto}#info .btn{margin-top:14px;text-shadow:none}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#stats div{border-top:1px solid var(--line);padding-top:10px;font-size:.85rem;color:var(--mu)}
+#stats b{display:block;font:800 clamp(1.5rem,3.4vw,2.8rem)/1.1 'Big Shoulders Display',sans-serif;color:var(--tx)}
+.ctl{display:flex;gap:10px;align-items:center;margin-top:20px}
+.ctl button{font:600 1rem Barlow,sans-serif;color:var(--tx);background:none;border:1px solid var(--line);border-radius:99px;min-width:44px;height:44px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#050506}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.ctl .n{width:10px;min-width:10px;height:10px;padding:0}
+footer{background:var(--ac);color:#050506}footer a:focus-visible{outline-color:#050506}
+@media(max-width:800px){#info{grid-template-columns:1fr}header nav{gap:2px 14px;font-size:.9rem}header nav a:first-child{width:100%}#inicio .w{padding-top:100px}#inicio{min-height:720px}}
+@media(prefers-reduced-motion:reduce){#title span{animation:none}}
+</style><style>
+#bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--ac);z-index:9;transform-origin:left;transform:scaleX(0)}
+.js .rv{opacity:0;translate:0 60px;filter:blur(8px)}
+.js .rv{transition:opacity .8s,translate .9s cubic-bezier(.16,1,.3,1),filter .8s,transform .25s,border-color .3s}
+.js .rv.in{opacity:1;translate:0 0;filter:none}
+.marq{overflow:hidden;white-space:nowrap;padding:18px 0;border-block:1px solid var(--line)}
+.marq div{display:inline-block;animation:mq 45s linear infinite;font:900 clamp(2.4rem,7vw,5rem)/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase}
+.marq+.marq div{animation-direction:reverse;color:transparent;-webkit-text-stroke:1px var(--ac)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.rows li{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.rows a{display:flex;flex-direction:column;height:100%;padding:22px}
+.rows b{font:800 1.8rem/1.1 'Big Shoulders Display',sans-serif}
+.rows li,.shot,.certs li,dl div{background-image:radial-gradient(240px circle at var(--x,-300px) var(--y,-300px),color-mix(in srgb,var(--ac) 25%,transparent),transparent 70%)}
+.shot{display:block;overflow:hidden;border-radius:12px}.shot img{transition:scale .8s}.shot:hover img{scale:1.07}
+#say{font:800 clamp(2rem,5vw,4rem)/1.1 'Big Shoulders Display',sans-serif;margin-bottom:48px}
+.js #say span{opacity:.14;transition:opacity .3s,color .6s}.js #say span.lit{opacity:1}#say span.k.lit{color:var(--ac)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+dl div{border:1px solid var(--line);border-radius:18px;padding:20px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 12px;margin:6px 6px 0 0;transition:translate .3s,background .3s}
+.chip:hover{translate:0 -5px;background:var(--ac);color:#050506}
+.certs li{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 16px}.certs a{border:0}
+@media(prefers-reduced-motion:reduce){.marq div{animation:none}}
 </style></head><body>
 <header><nav class="w" aria-label="Secciones"><a href="#inicio">Luis Pérez Velasco</a><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a></nav></header>
 <main>
-<section id="inicio" class="w"><div class="hero"><div><h1>Luis Pérez Velasco</h1></div><img src="https://github.com/LuisPV05.png" alt="Foto de perfil de Luis" width="300" height="300"></div>
-<div class="stripe"></div>
-<p class="lead">Estudiante de Ingeniería Informática en la UGR. Quiero llevar el análisis de datos al mundo del motor.</p>
-<a class="btn" href="#proyectos">Ver proyectos</a><a class="btn o" href="https://github.com/LuisPV05">GitHub</a></section>
-<section id="proyectos" class="alt"><div class="w"><h2>Proyectos</h2><article class="feat"><a class="shot" href="https://github.com/LuisPV05/Kart-Anatomy"><img src="https://raw.githubusercontent.com/LuisPV05/Kart-Anatomy/main/docs/captura_web.png" alt="Visor 3D de Kart Anatomy" loading="lazy"></a><div><h3><a class="" href="https://github.com/LuisPV05/Kart-Anatomy">Kart Anatomy</a></h3><p>Ciencia de datos y visor 3D de karts: cambia piezas del setup y estima su efecto en velocidad, agarre, frenada y tiempo por vuelta. Prototipo académico, sin calibrar con datos de pista.</p><p class="stack">Python · Blender · JavaScript</p><a class="btn" href="https://luispv05.github.io/Kart-Anatomy/">Abrir la demo</a></div></article><article class="feat"><a class="shot" href="https://github.com/LuisPV05/synthetic-data-blender"><img src="https://raw.githubusercontent.com/LuisPV05/synthetic-data-blender/main/docs/examples.jpg" alt="Imágenes sintéticas de dados con sus etiquetas" loading="lazy"></a><div><h3><a class="" href="https://github.com/LuisPV05/synthetic-data-blender">Synthetic Data con Blender</a></h3><p>Detector que lee la cara superior de un dado, entrenado solo con imágenes renderizadas. Contando los puntos acierta 62 de 70 dados (89 %) en 15 fotos reales.</p><p class="stack">Python · Blender · YOLO</p></div></article><h3 class="group">Datos</h3><ul class="rows"><li><a href="https://github.com/LuisPV05/Predictive-Maintenance"><b>Predictive-Maintenance</b><span>Vida útil restante de motores (NASA C-MAPSS), validación sin fuga de datos, RMSE 17.4 y dashboard en Excel.</span><small>LightGBM · FastAPI</small></a></li><li><a href="https://github.com/LuisPV05/Music-Patern-Analysis"><b>Music-Pattern-Analysis</b><span>114.000 canciones de Spotify: EDA, clustering K-Means con PCA y predicción de popularidad.</span><small>scikit-learn · pandas</small></a></li><li><a href="https://github.com/LuisPV05/F1-Analysis"><b>F1-Analysis</b><span>Carreras, campeonatos y duelos entre compañeros de Fórmula 1.</span><small>FastF1 · Jolpica</small></a></li></ul><h3 class="group">Infraestructura y seguridad</h3><ul class="rows"><li><a href="https://github.com/Carlitros20/suricata-ids-lab"><b>Suricata IDS</b><span>IDS de red sobre una granja web Docker (Nginx + 8×Apache) con 37 reglas propias y ataques desde Kali.</span><small>Suricata · iptables</small></a></li><li><a href="https://github.com/LuisPV05/SPSI-Ataque-LFSR"><b>SPSI · Ataque LFSR</b><span>Recuperar un texto cifrado con Berlekamp-Massey conociendo solo unos bits del texto llano.</span><small>OpenSSL</small></a></li></ul><h3 class="group">Desarrollo</h3><ul class="rows"><li><a href="https://github.com/LuisPV05/LuisMecanico"><b>LuisMecánico</b><span>Gestión de citas de un taller que detecta conflictos de elevadores al apuntar la cita.</span><small>Go</small></a></li><li><a href="https://github.com/JJ/Dermallorente"><b>Dermallorente</b><span>Clima de Granada para que personas con dermatitis o psoriasis elijan cuándo salir.</span><small>Go</small></a></li><li><a href="https://github.com/LuisPV05/EleccionMasterAndalucia"><b>EleccionMasterAndalucia</b><span>Modelo de la elección de másteres en Andalucía.</span><small>Infraestructura Virtual</small></a></li></ul><h3 class="group">Cursos anteriores</h3><ul class="rows"><li><a href="https://github.com/LuisPV05/MP_Luis"><b>Kmer</b><span>Procesamiento de secuencias de ADN mediante kmers (2023-24).</span><small>C++</small></a></li><li><a href="https://github.com/LuisPV05/Irrgarten"><b>Irrgarten</b><span>Programación y Diseño Orientado a Objetos (2024-25).</span><small>Java</small></a></li></ul></div></section>
+<section id="inicio" aria-roledescription="carrusel" aria-label="Proyectos principales"><div id="gl" aria-hidden="true"></div><div class="w">
+<p class="who">Luis Pérez Velasco · datos e infraestructura · UGR</p>
+<h1 id="title">KART</h1>
+<div id="info"><div><p id="desc">Kart Anatomy: visor 3D que estima el efecto de cada pieza del setup.</p><a class="btn" id="cta" href="https://github.com/LuisPV05/Kart-Anatomy">Ver repositorio</a></div><div id="stats" aria-live="polite"></div></div>
+<div class="ctl"><button type="button" id="prev" aria-label="Proyecto anterior">←</button><span id="dots" style="display:contents"></span><button type="button" id="next" aria-label="Proyecto siguiente">→</button></div></div></section>
+<section id="proyectos" class="alt"><div class="w"><h2>Proyectos</h2><article class="feat"><a class="shot" href="https://github.com/LuisPV05/Kart-Anatomy"><img src="https://raw.githubusercontent.com/LuisPV05/Kart-Anatomy/main/docs/captura_web.png" alt="Visor 3D de Kart Anatomy" loading="lazy"></a><div><h3><a class="" href="https://github.com/LuisPV05/Kart-Anatomy">Kart Anatomy</a></h3><p>Ciencia de datos y visor 3D de karts: cambia piezas del setup y estima su efecto en velocidad, agarre, frenada y tiempo por vuelta. Prototipo académico, sin calibrar con datos de pista.</p><p class="stack">Python · Blender · JavaScript</p><a class="btn" href="https://luispv05.github.io/Kart-Anatomy/">Abrir la demo</a></div></article><article class="feat"><a class="shot" href="https://github.com/LuisPV05/synthetic-data-blender"><img src="https://raw.githubusercontent.com/LuisPV05/synthetic-data-blender/main/docs/examples.jpg" alt="Imágenes sintéticas de dados con sus etiquetas" loading="lazy"></a><div><h3><a class="" href="https://github.com/LuisPV05/synthetic-data-blender">Synthetic Data con Blender</a></h3><p>Detector que lee la cara superior de un dado, entrenado solo con imágenes renderizadas. Contando los puntos acierta 62 de 70 dados (89 %) en 15 fotos reales.</p><p class="stack">Python · Blender · YOLO</p></div></article><h3 class="group">Datos</h3><ul class="rows"><li><a href="https://github.com/LuisPV05/Predictive-Maintenance"><b>Predictive-Maintenance</b><span>Vida útil restante de turbofanes (NASA C-MAPSS), validación sin fuga de datos, RMSE 17.4 y dashboard en Excel.</span><small>LightGBM · FastAPI</small></a></li><li><a href="https://github.com/LuisPV05/Music-Patern-Analysis"><b>Music-Pattern-Analysis</b><span>114.000 canciones de Spotify: EDA, clustering K-Means con PCA y predicción de popularidad.</span><small>scikit-learn · pandas</small></a></li><li><a href="https://github.com/LuisPV05/F1-Analysis"><b>F1-Analysis</b><span>Carreras, campeonatos y duelos entre compañeros de Fórmula 1.</span><small>FastF1 · Jolpica</small></a></li></ul><h3 class="group">Infraestructura y seguridad</h3><ul class="rows"><li><a href="https://github.com/Carlitros20/suricata-ids-lab"><b>Suricata IDS</b><span>IDS de red sobre una granja web Docker (Nginx + 8×Apache) con 37 reglas propias y ataques desde Kali.</span><small>Suricata · iptables</small></a></li><li><a href="https://github.com/LuisPV05/SPSI-Ataque-LFSR"><b>SPSI · Ataque LFSR</b><span>Recuperar un texto cifrado con Berlekamp-Massey conociendo solo unos bits del texto llano.</span><small>OpenSSL</small></a></li></ul><h3 class="group">Desarrollo</h3><ul class="rows"><li><a href="https://github.com/LuisPV05/LuisMecanico"><b>LuisMecánico</b><span>Gestión de citas de un taller que detecta conflictos de elevadores al apuntar la cita.</span><small>Go</small></a></li><li><a href="https://github.com/JJ/Dermallorente"><b>Dermallorente</b><span>Clima de Granada para que personas con dermatitis o psoriasis elijan cuándo salir.</span><small>Go</small></a></li><li><a href="https://github.com/LuisPV05/EleccionMasterAndalucia"><b>EleccionMasterAndalucia</b><span>Modelo de la elección de másteres en Andalucía.</span><small>Infraestructura Virtual</small></a></li></ul><h3 class="group">Cursos anteriores</h3><ul class="rows"><li><a href="https://github.com/LuisPV05/MP_Luis"><b>Kmer</b><span>Procesamiento de secuencias de ADN mediante kmers (2023-24).</span><small>C++</small></a></li><li><a href="https://github.com/LuisPV05/Irrgarten"><b>Irrgarten</b><span>Programación y Diseño Orientado a Objetos (2024-25).</span><small>Java</small></a></li></ul></div></section>
 <section id="sobre-mi" class="w"><div class="two"><div><h2>Sobre mí</h2><p>Estoy en el último curso de Ingeniería Informática en la Universidad de Granada, con Mención en Tecnologías de la Información.</p><p class="lead">Me muevo entre la programación, la infraestructura y los sistemas, y cada vez más en el análisis de datos.</p></div><dl><div><dt>Datos</dt><dd>Python, pandas, scikit-learn, LightGBM, FastAPI, MATLAB, MongoDB</dd></div><div><dt>Redes y seguridad</dt><dd>Wireshark, Nmap, iptables, Suricata, OpenSSL, Cisco Packet Tracer</dd></div><div><dt>Infraestructura</dt><dd>Linux, Docker, Nginx, Apache, Git, GitHub Actions</dd></div><div><dt>Lenguajes</dt><dd>Python, Go, Java, C++, TypeScript, HTML5</dd></div></dl></div></section>
 <section id="formacion" class="alt"><div class="w two"><div><h2>Certificaciones</h2><ul class="certs"><li><a href="https://www.credly.com/badges/a8804ed3-6454-4756-8008-5f2527f52ed8/public_url"><b>Data Analysis and Insights</b><small>IBM SkillsBuild</small></a></li><li><a href="https://www.credly.com/badges/3289d890-e3e3-433e-9d8e-85e32058f2cb/public_url"><b>Data Fundamentals</b><small>IBM SkillsBuild</small></a></li><li><a href="https://learn.microsoft.com/api/achievements/share/es-es/LuisPerez-8971/DHTL5XDJ?sharingId=A37419E4C58EF9B0"><b>Introducción al análisis de datos</b><small>Microsoft Learn</small></a></li><li><a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=a8a5e95a-ddc7-48d9-b7e7-18a6fa57c5bf&"><b>MATLAB Onramp</b><small>MathWorks</small></a></li><li><a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=bab09ac9-419f-4df5-b1c8-6c3e22455b94&"><b>Simulink Onramp</b><small>MathWorks</small></a></li><li><a href="https://github.com/LuisPV05/LuisPV05/blob/main/certificados/GitHub-Foundations.pdf"><b>GitHub Foundations (preparación)</b><small>DataCamp</small></a></li></ul></div><div><h2>Idiomas</h2><dl><div><dt>Español</dt><dd>Nativo</dd></div><div><dt>Inglés</dt><dd>C1 Advanced (CAE), Cambridge</dd></div><div><dt>Alemán</dt><dd>Básico</dd></div></dl></div></div></section>
 </main>
 <footer id="contacto"><section class="w"><h2>¿Hablamos?</h2><p>Para comentar un proyecto, unas prácticas o una oportunidad.</p><a class="mail" href="mailto:luisperezvelasco545@gmail.com">luisperezvelasco545@gmail.com</a><p><a href="https://github.com/LuisPV05">github.com/LuisPV05</a></p></section></footer>
-</body></html>
+<script type="module">
+const P=[
+['KART','#35f0a0','Kart-Anatomy','Kart Anatomy: visor 3D que estima el efecto de cada pieza del setup.','7|tipos de kart','10|componentes','4|circuitos'],
+['DADOS','#ffc43d','synthetic-data-blender','Detector entrenado solo con imágenes sintéticas renderizadas en Blender.','89 %|aciertos contando puntos','15|fotos reales','70|dados'],
+['TURBINA','#ff6a4d','Predictive-Maintenance','Mantenimiento predictivo: cuánta vida útil le queda a una turbina.','17.4|RMSE','NASA|C-MAPSS','RUL|con LightGBM'],
+['SPOTIFY','#b08cff','Music-Patern-Analysis','Patrones musicales: clustering y predicción de popularidad.','114.000|canciones','114|géneros','8|clusters'],
+['F1','#4da3ff','F1-Analysis','Carreras, campeonatos y duelos entre compañeros de Fórmula 1.','FastF1|fuente','Jolpica|fuente','Python|lenguaje']];
+const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=0,last=Date.now(),change=()=>{};
+function show(i){cur=(i+5)%5;const[n,c,r,d,...s]=P[cur];
+document.documentElement.style.setProperty('--ac',c);
+$('title').setAttribute('aria-label',n);$('title').innerHTML=[...n].map((l,k)=>`<span aria-hidden="true" style="animation-delay:${k*50}ms">${l}</span>`).join('');
+$('desc').textContent=d;$('cta').href='https://github.com/LuisPV05/'+r;
+$('stats').innerHTML=s.map(x=>{const[a,b]=x.split('|');return`<div><b>${a}</b>${b}</div>`}).join('');
+[...$('dots').children].forEach((b,k)=>b.setAttribute('aria-pressed',k==cur));change()}
+const go=i=>{last=Date.now();show(i)};
+P.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='n';b.ariaLabel=p[0];b.onclick=()=>go(i);$('dots').append(b)});
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+const hero=$('inicio');let x0=null,seen=true;
+addEventListener('keydown',e=>{if(!seen||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+hero.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+hero.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)go(cur-Math.sign(d))});
+new IntersectionObserver(([e])=>seen=e.isIntersecting).observe(hero);
+show(0);
+setInterval(()=>{if(!RM&&seen&&!document.hidden&&!hero.querySelector(':focus-visible')&&Date.now()-last>7000)go(cur+1)},500);
+try{
+const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+const N=9000,TAU=Math.PI*2,R=()=>Math.random()-.5,r=Math.random;
+const ring=(a,q,z)=>[Math.cos(a)*q,Math.sin(a)*q,z];
+const S=[
+()=>{const a=r()*TAU,b=r()*TAU,k=r();if(k<.7)return ring(a,2+.55*Math.cos(b),.55*Math.sin(b));if(k<.88)return ring(Math.floor(r()*5)*TAU/5+R()*.12,r()*1.45,R()*.2);return ring(a,k<.94?1.4:.35,R()*.2)},
+()=>{const f=Math.floor(r()*6),p=[0,0,0],a=f>>1,pip=r()<.4;let u=R()*3.2,v=R()*3.2;if(pip){const L=[[[0,0]],[[-1,-1],[1,1]],[[-1,-1],[0,0],[1,1]],[[-1,-1],[-1,1],[1,-1],[1,1]],[[-1,-1],[-1,1],[0,0],[1,-1],[1,1]],[[-1,-1],[-1,0],[-1,1],[1,-1],[1,0],[1,1]]][f],c=L[Math.floor(r()*L.length)],t=r()*TAU,q=Math.sqrt(r())*.25;u=c[0]*.85+Math.cos(t)*q;v=c[1]*.85+Math.sin(t)*q}p[a]=f%2?1.6:-1.6;p[(a+1)%3]=u;p[(a+2)%3]=v;return p},
+()=>{const q=.35+r()*2.1,k=r();if(k<.15)return ring(r()*TAU,2.6,R());return ring(Math.floor(r()*18)*TAU/18+q*.55+R()*.1,q,R()*.3+(q-1.4)*.15)},
+()=>{const x=R()*6,z=Math.floor(R()*7)*.45;return[x,Math.sin(x*2.2+z*2)*Math.cos(x*.6)*1.1+R()*.08,z]},
+()=>{const t=r()*TAU,q=2+.6*Math.sin(3*t)+.3*Math.cos(2*t);return[Math.cos(t)*q*1.15+R()*.22,Math.sin(t)*q*.8+R()*.22,Math.sin(t*2)*.35+R()*.1]}
+].map(f=>{const a=new Float32Array(N*3);for(let i=0;i<N;i++)a.set(f(),i*3);return a});
+const gl=$('gl'),ren=new T.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));gl.append(ren.domElement);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,100);cam.position.z=11;
+const pos=Float32Array.from({length:N*3},()=>R()*18),geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));
+const mat=new T.PointsMaterial({size:.033,transparent:true,opacity:.8,blending:T.AdditiveBlending,depthWrite:false}),pts=new T.Points(geo,mat);sc.add(pts);
+const goal=new T.Color(P[cur][1]);change=()=>goal.set(P[cur][1]);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+new ResizeObserver(()=>{const w=gl.clientWidth,h=gl.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();pts.scale.setScalar(Math.min(1,cam.aspect*1.05));pts.position.y=w<800?.2:.25;pts.position.x=w<800?0:1}).observe(gl);
+const clock=new T.Clock();let t=0;
+ren.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);if(!seen)return;if(!RM)t+=dt;const to=S[cur];
+for(let i=0;i<N*3;i++)pos[i]+=(to[i]-pos[i])*(RM?1:1-Math.exp(-dt*(2+(i/3|0)%7*.6)));
+geo.attributes.position.needsUpdate=true;mat.color.lerp(goal,RM?1:.05);
+pts.rotation.y=Math.sin(t*.4)*.55+(RM?0:mx*.7);pts.rotation.x=-.2+(RM?0:my*.4);ren.render(sc,cam)});
+}catch(e){console.error('No se pudo cargar la escena 3D',e)}
+</script><script>
+(()=>{const $=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// sobre mí: frase que se ilumina y stack en tarjetas
+const about=document.getElementById('sobre-mi'),stack=about.querySelector('dl');
+const say=document.createElement('p');say.id='say';
+say.innerHTML='Estudio Ingeniería Informática en la UGR y me muevo entre código, sistemas y datos.'.split(' ').map(w=>`<span class="${/código|sistemas|datos|UGR/.test(w)?'k':''}">${w}</span>`).join(' ');
+about.innerHTML='<h2>Sobre mí</h2>';about.append(say,stack);
+stack.querySelectorAll('dd').forEach(d=>d.innerHTML=d.textContent.split(', ').map(t=>`<span class="chip">${t}</span>`).join(''));
+// cintas de tecnologías
+const words=[...new Set($('.chip').map(c=>c.textContent))];
+about.before(...[words.slice(0,12),words.slice(12)].map(a=>{const m=document.createElement('div');m.className='marq';m.ariaHidden=true;const t=a.join(' ✦ ')+' ✦ ';m.innerHTML=`<div>${t+t}</div>`;return m}));
+const bar=document.createElement('div');bar.id='bar';document.body.append(bar);
+const lit=say.querySelectorAll('span');
+const scroll=()=>{bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)||0})`;
+const p=(innerHeight*.9-say.getBoundingClientRect().top)/(innerHeight*.5);lit.forEach((s,i)=>s.classList.toggle('lit',i<p*lit.length))};
+addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scroll);scroll();
+// brillo que sigue al cursor e inclinación
+$('.rows li,.shot,.certs li,dl div').forEach(e=>{e.onpointermove=ev=>{const r=e.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;e.style.setProperty('--x',x+'px');e.style.setProperty('--y',y+'px');
+if(!RM&&ev.pointerType=='mouse')e.style.transform=`perspective(800px) rotateX(${(.5-y/r.height)*8}deg) rotateY(${(x/r.width-.5)*8}deg)`};e.onpointerleave=()=>e.style.transform=''});
+// entrada al hacer scroll
+if(RM||!('IntersectionObserver'in window))return;
+const els=$('main h2,.group,.feat,.rows li,dl div,.certs li,footer .w>*');
+const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{e.target.style.transitionDelay=i*80+'ms';e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>e.target.style.transitionDelay='',1500)}));
+els.forEach(e=>{e.classList.add('rv');io.observe(e)});document.documentElement.classList.add('js')})();
+</script></body></html>
