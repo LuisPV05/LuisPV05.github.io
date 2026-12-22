@@ -1,134 +1,119 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Luis Pérez Velasco · Una vuelta a mi GitHub</title>
-<meta name="description" content="El GitHub de Luis Pérez Velasco contado en las 14 curvas de Zandvoort.">
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<title>Luis Pérez Velasco · Portfolio y CV</title><meta name="description" content="Portfolio y CV de Luis Pérez Velasco: proyectos, tecnologías, idiomas y formación.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#081226;--card:#101d38;--tx:#f5ead2;--ac:#ff6a13}
-*{box-sizing:border-box;margin:0;padding:0}html{overflow-x:clip}body{background:var(--bg);color:var(--tx);font:400 1.05rem/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-underline-offset:4px}h1,h2,h3{font-family:Anybody,sans-serif;font-weight:900;line-height:.95;text-transform:uppercase}
-h2{font-size:clamp(2rem,6vw,4.5rem);margin-bottom:12px}section{min-height:100svh;position:relative;padding:72px clamp(16px,5vw,64px) 32px}
-nav{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;gap:16px;flex-wrap:wrap;padding:12px 16px;background:#081226e6;font-weight:600;font-size:.9rem}
-button,.btn{font:600 1rem Figtree,sans-serif;color:var(--tx);background:var(--card);border:1px solid #f5ead240;border-radius:99px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block;touch-action:none;user-select:none}
-.btn.p{background:var(--ac);color:#081226;border:0}:focus-visible{outline:3px solid var(--ac)}
-#hero{display:flex;flex-direction:column;justify-content:center;gap:24px}
-h1{font-size:clamp(2.6rem,11vw,10rem)}h1 span{display:block;white-space:nowrap}h1 i{font-style:normal;display:inline-block}h1 span+span{color:var(--ac)}
-#vuelta{height:100svh;min-height:600px;padding:0;overflow:hidden}#v3{position:absolute;inset:0;touch-action:pan-y}#v3 canvas{display:block}
-#card{position:absolute;left:clamp(12px,4vw,48px);top:76px;width:min(390px,calc(100% - 24px));max-height:52%;overflow:auto;background:#101d38ee;border-radius:20px;padding:20px}
-#card h3{font-size:1.7rem;margin:4px 0 8px;overflow-wrap:anywhere}#card small{color:var(--ac);font-weight:600}#card .btn{margin:12px 8px 0 0}
-#pad{position:absolute;left:0;right:0;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:0 8px}
-#dots{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;width:100%}#dots button{width:32px;height:32px;padding:0;font-size:.8rem}
-#dots .seen{border-color:var(--ac)}#dots [aria-current=true]{background:var(--ac);color:#081226}
-.certs{list-style:none;font-size:.9rem}.certs small{margin-left:6px}
-#pc{width:100%;height:55svh;display:block}input[type=range]{width:min(420px,100%);accent-color:var(--ac)}
-#despiece{display:flex;flex-direction:column;overflow:hidden}#box{flex:1;min-height:420px;perspective:1200px;display:grid;place-items:center}
-#stack{position:relative;width:min(380px,70vw);height:220px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-32deg)}
-.layer{position:absolute;inset:0;border:2px solid var(--ac);border-radius:16px;background:#101d38d9;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:.85rem}
-.layer b{font:900 1.3rem Anybody,sans-serif;text-transform:uppercase}
-#historia{padding-left:0;padding-right:0;overflow:hidden}#historia>h2{padding:0 clamp(16px,5vw,64px)}
-#rail{display:flex;width:max-content}#rail article{width:min(80vw,520px);margin-left:clamp(16px,5vw,64px);border-top:4px solid var(--ac);padding-top:20px}
-#rail b{display:block;font:900 clamp(3rem,10vw,7rem)/1 Anybody,sans-serif;color:var(--ac)}#rail h3{font-size:2rem;margin:12px 0}
-footer{padding:64px clamp(16px,5vw,64px);background:var(--ac);color:#081226}footer a{font-weight:600;overflow-wrap:anywhere}
-@media(max-width:700px){nav{flex-wrap:nowrap;gap:14px;overflow-x:auto;white-space:nowrap}nav a:first-child{display:none}#card{top:auto;bottom:154px;max-height:34%;padding:12px;font-size:.88rem}#card h3{font-size:1.3rem}#pad{gap:5px;bottom:8px}#pad>button{padding:7px 11px;font-size:.85rem}#dots button{width:23px;height:23px;font-size:.7rem}#dots{gap:2px}}
-@media(prefers-reduced-motion:reduce){#rail{flex-direction:column;width:auto;gap:32px}}
+:root{color-scheme:dark;--bg:#10282f;--card:#17373f;--tx:#e8f0ec;--mu:#b4c9c4;--g:#93c4a6;--b:#8db5c9;--line:#e8f0ec2e}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:400 1rem/1.6 Sora,system-ui,sans-serif}
+a{color:inherit}h1,h2,h3{line-height:1.05;font-weight:800;letter-spacing:-.03em}h2{font-size:clamp(1.8rem,4.5vw,3.2rem)}
+.scr{position:fixed;inset:0;overflow:auto;visibility:hidden;padding:76px clamp(16px,5vw,64px) 24px}.scr.on{visibility:visible}
+nav{position:fixed;z-index:5;top:10px;left:50%;translate:-50% 0;display:flex;gap:2px;padding:4px;background:#17373fee;border-radius:99px;white-space:nowrap;max-width:calc(100% - 12px);overflow-x:auto}
+button,.btn{font:600 .9rem Sora,sans-serif;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+nav button{border:0;background:none;padding:6px 12px}nav [aria-current=true],.btn.p{background:var(--g);color:#10282f;border-color:var(--g)}:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+#inicio{display:flex;flex-direction:column;justify-content:center;gap:22px;background:radial-gradient(60% 70% at 85% 20%,#2a5a68,transparent),radial-gradient(60% 60% at 10% 100%,#285247,transparent),var(--bg)}
+h1{font-size:clamp(3.2rem,13vw,12rem);line-height:.95}h1 span{display:block}h1 span+span{color:var(--g)}#inicio p{max-width:54ch;color:var(--mu)}
+#circuito{padding:0;overflow:hidden}#map{position:absolute;inset:0;cursor:grab;touch-action:none}#map canvas{display:block}
+#pins button{position:absolute;left:0;top:0;padding:3px 9px;background:#e8f0ec;color:#10282f;font-size:.75rem;border:2px solid #10282f;white-space:nowrap}#pins button[aria-current=true]{background:var(--g);z-index:2}
+#card{position:absolute;z-index:3;left:clamp(12px,3vw,40px);top:70px;width:min(380px,calc(100% - 24px));max-height:calc(100% - 160px);overflow:auto;background:#17373ff2;border:1px solid var(--line);border-radius:18px;padding:18px}
+#card h3{font-size:1.5rem;margin:4px 0 8px;overflow-wrap:anywhere}#card small{color:var(--g)}#card p{color:var(--mu);font-size:.92rem}#card .btn{margin-top:12px}
+#card ul{list-style:none;font-size:.82rem;margin-top:8px}#card li small{display:inline-block;margin-left:6px}
+#tools{position:absolute;z-index:4;left:12px;right:12px;bottom:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#time{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--b);transform-origin:left;transform:scaleX(0);z-index:4}
+#tech{display:flex;flex-direction:column;justify-content:center;gap:20px;overflow-x:hidden}#view{position:relative;height:min(380px,52svh);touch-action:pan-y;cursor:grab;user-select:none;outline-offset:-4px}
+.slide{position:absolute;left:50%;top:0;width:min(300px,68vw);height:100%;margin-left:calc(min(300px,68vw)/-2);border-radius:26px;background:linear-gradient(160deg,#21505a,#17373f);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:18px}
+.logo{width:42%;aspect-ratio:1;background:#e8f0ec;border-radius:28px;display:grid;place-items:center;color:#17373f;font:800 2.4rem Sora}.logo img{width:70%;pointer-events:none}.slide small{color:var(--b)}
+.row{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+#contacto{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;background:linear-gradient(150deg,#1d4650,#21493c)}
+#contacto .mail{font-size:clamp(1.1rem,4vw,2.8rem);font-weight:800;overflow-wrap:anywhere}
+#wipe{position:fixed;inset:0;z-index:8;display:flex;pointer-events:none}#wipe i{flex:1;transform:scaleY(0);background:#2c6270}#wipe i:nth-child(even){background:#3a7462}
+@media(max-width:700px){#card{top:auto;bottom:108px;max-height:38%;padding:12px}#card h3{font-size:1.15rem}#pins button{padding:1px 6px;font-size:.65rem}#pins span{display:none}#tools button{padding:6px 11px;font-size:.8rem}}
 </style></head><body>
-<nav aria-label="Secciones"><a href="#hero">Luis Pérez Velasco</a><a href="#vuelta">Circuito</a><a href="#datos">Datos</a><a href="#despiece">Despiece</a><a href="#historia">Historia</a><a href="#contacto">Contacto</a></nav>
+<nav aria-label="Secciones"></nav>
 <main>
-<section id="hero"><p>Luis Pérez Velasco · Ingeniería Informática, UGR · nueva web</p>
-<h1 aria-label="Una vuelta, todo mi GitHub"><span>Una vuelta</span><span>todo mi</span><span>GitHub</span></h1>
-<p>14 curvas de Zandvoort. En cada una, una parte distinta de lo que construyo.</p>
-<p><a class="btn p" href="#vuelta">Dar la vuelta</a></p></section>
-<section id="vuelta" aria-label="Circuito interactivo"><div id="v3" aria-hidden="true"></div>
-<div id="card" aria-live="polite"></div>
-<div id="pad"><div id="dots"></div><button id="prev">← Curva</button><button id="gas">▲ Acelerar</button><button id="brake">▼ Frenar</button><button id="next">Curva →</button><button id="cam">Cambiar cámara</button></div></section>
-<section id="datos"><h2>Muchos datos, un sistema</h2><p>Cada punto es una medida con ruido. Sube la cantidad y mira qué aparece.</p>
-<p><label>Datos: <output id="nout">40</output><br><input id="n" type="range" min="40" max="4000" value="40" step="20"></label></p>
-<p id="msg" aria-live="polite"></p><canvas id="pc" aria-label="Nube de puntos que forma un circuito al añadir datos"></canvas></section>
-<section id="despiece"><h2>Despiece de esta web</h2><p>Baja y se separa en sus piezas.</p><div id="box"><div id="stack"></div></div></section>
-<section id="historia"><h2>La historia del repositorio</h2><div id="rail">
-<article><b>23–24</b><h3>Los cimientos</h3><p>C++ y secuencias de ADN con kmers.</p></article>
-<article><b>24–25</b><h3>Pensar en objetos</h3><p>Irrgarten, en Java.</p></article>
-<article><b>25–26</b><h3>Redes bajo ataque</h3><p>Un IDS con Suricata y 37 reglas propias sobre una granja web en Docker.</p></article>
-<article><b>26–27</b><h3>Datos y producto</h3><p>Modelos predictivos, imágenes sintéticas, Fórmula 1, un visor 3D y aplicaciones en Go.</p></article></div></section>
-</main>
-<footer id="contacto"><h2>¿Hablamos?</h2><p><a href="mailto:luisperezvelasco545@gmail.com">luisperezvelasco545@gmail.com</a></p><p><a href="https://github.com/LuisPV05">github.com/LuisPV05</a></p></footer>
+<section class="scr on" id="inicio"><h1><span>Luis Pérez</span><span>Velasco</span></h1>
+<p>Estudiante de último curso de Ingeniería Informática en la Universidad de Granada, con Mención en Tecnologías de la Información. Me muevo entre la programación, los sistemas y los datos.</p>
+<div class="row"><button class="btn p" data-go="1">Recorrer mi CV</button><a class="btn" href="https://github.com/LuisPV05">GitHub</a></div></section>
+<section class="scr" id="circuito" aria-label="Mapa de proyectos en el circuito de Zandvoort"><div id="map" aria-hidden="true"></div><div id="pins"></div><div id="card"></div>
+<div id="tools"><button id="play">Pausa</button><button id="all">Vista aérea</button><button id="back">← Anterior</button><button id="fwd">Siguiente →</button></div><div id="time"></div></section>
+<section class="scr" id="tech"><h2>Tecnologías que uso</h2><div id="view" tabindex="0" aria-label="Galería de tecnologías: arrastra o usa las flechas"></div>
+<div class="row"><button id="tl" aria-label="Tecnología anterior">←</button><span id="count" aria-live="polite"></span><button id="tr" aria-label="Tecnología siguiente">→</button></div></section>
+<section class="scr" id="contacto"><h2>¿Hablamos?</h2><p>Para comentar un proyecto, unas prácticas o una oportunidad.</p><a class="mail" href="mailto:luisperezvelasco545@gmail.com">luisperezvelasco545@gmail.com</a><div class="row"><a class="btn p" href="https://github.com/LuisPV05">github.com/LuisPV05</a><button data-go="0">Volver al inicio</button></div></section>
+</main><div id="wipe"><i></i><i></i><i></i><i></i><i></i></div>
 <template id="certs"><ul class="certs"><li><a href="https://www.credly.com/badges/a8804ed3-6454-4756-8008-5f2527f52ed8/public_url"><b>Data Analysis and Insights</b><small>IBM SkillsBuild</small></a></li><li><a href="https://www.credly.com/badges/3289d890-e3e3-433e-9d8e-85e32058f2cb/public_url"><b>Data Fundamentals</b><small>IBM SkillsBuild</small></a></li><li><a href="https://learn.microsoft.com/api/achievements/share/es-es/LuisPerez-8971/DHTL5XDJ?sharingId=A37419E4C58EF9B0"><b>Introducción al análisis de datos</b><small>Microsoft Learn</small></a></li><li><a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=a8a5e95a-ddc7-48d9-b7e7-18a6fa57c5bf&"><b>MATLAB Onramp</b><small>MathWorks</small></a></li><li><a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=bab09ac9-419f-4df5-b1c8-6c3e22455b94&"><b>Simulink Onramp</b><small>MathWorks</small></a></li><li><a href="https://github.com/LuisPV05/LuisPV05/blob/main/certificados/GitHub-Foundations.pdf"><b>GitHub Foundations (preparación)</b><small>DataCamp</small></a></li></ul></template>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script type="module">
-const $=s=>document.querySelector(s),U='https://github.com/LuisPV05/',RM=matchMedia('(prefers-reduced-motion:reduce)').matches,g=window.gsap;
-// curva | índice en el trazado | título | texto | tecnologías | enlace
-const C=[
-['Tarzanbocht',6,'Quién soy','Último curso de Ingeniería Informática en la UGR, Mención en Tecnologías de la Información. Programación, infraestructura y análisis de datos.','Granada',U],
-['Gerlachbocht',16,'Kart Anatomy','Visor 3D que estima el efecto de cada pieza del setup: 7 tipos de kart, 10 componentes, 4 circuitos. Prototipo académico sin calibrar.','Python · Blender · JavaScript',U+'Kart-Anatomy'],
-['Hugenholtzbocht',23,'Synthetic Data Blender','Detector de dados entrenado con imágenes renderizadas: 89 % contando puntos en 15 fotos reales.','Python · Blender · YOLO',U+'synthetic-data-blender'],
-['Hunserug',35,'Predictive Maintenance','Vida útil restante de turbofanes (NASA C-MAPSS), RMSE 17.4, dashboard en Excel y API web.','LightGBM · FastAPI',U+'Predictive-Maintenance'],
-['Slotemakerbocht',43,'Music Pattern Analysis','114.000 canciones de Spotify: clustering K-Means y predicción de popularidad.','pandas · scikit-learn',U+'Music-Patern-Analysis'],
-['Curva 6',49,'F1 Analysis','Carreras, campeonatos y duelos entre compañeros.','Python · FastF1 · Jolpica',U+'F1-Analysis'],
-['Scheivlak',55,'Suricata IDS','IDS de red sobre Nginx y 8 Apache en Docker, 37 reglas propias y ataques desde Kali.','Suricata · iptables · OpenSSL','https://github.com/Carlitros20/suricata-ids-lab'],
-['Mastersbocht',64,'SPSI · Ataque LFSR','Recuperar un texto cifrado con Berlekamp-Massey conociendo unos bits del texto llano.','OpenSSL',U+'SPSI-Ataque-LFSR'],
-['Curva 9',74,'LuisMecánico','Gestión de citas de un taller que detecta conflictos de elevadores.','Go',U+'LuisMecanico'],
-['Curva 10',84,'Dermallorente','El clima de Granada para que personas con dermatitis o psoriasis elijan cuándo salir.','Go','https://github.com/JJ/Dermallorente'],
-['Hans Ernst · 11',91,'Elección de Máster','Modelo de la elección de másteres en Andalucía.','Infraestructura Virtual',U+'EleccionMasterAndalucia'],
-['Hans Ernst · 12',95,'Primeros proyectos','<a href="'+U+'MP_Luis">Kmer</a>: ADN con kmers en C++. <a href="'+U+'Irrgarten">Irrgarten</a>: diseño orientado a objetos en Java.','C++ · Java',U],
-['Curva 13',101,'Caja de herramientas','Datos: Python, pandas, scikit-learn, LightGBM, FastAPI, MATLAB, MongoDB.<br>Redes: Wireshark, Nmap, iptables, Suricata, OpenSSL, Packet Tracer.<br>Sistemas: Linux, Docker, Nginx, Apache, Git, GitHub Actions.<br>Lenguajes: Python, Go, Java, C++, TypeScript, HTML5.','Stack',U],
-['Arie Luyendykbocht',111,'Formación e idiomas','Español nativo · Inglés C1 (CAE) · Alemán básico.'+$('#certs').innerHTML,'Certificaciones','mailto:luisperezvelasco545@gmail.com']];
-const Z=[[4.540491,52.388408],[4.542096,52.390776],[4.542706,52.391645],[4.542844,52.391741],[4.543031,52.391795],[4.543235,52.391811],[4.543424,52.391787],[4.543602,52.391713],[4.543726,52.39162],[4.543792,52.391504],[4.543797,52.391375],[4.54362,52.391124],[4.543111,52.390368],[4.542947,52.390016],[4.542881,52.389649],[4.542916,52.389305],[4.542863,52.389165],[4.542738,52.389071],[4.542488,52.388947],[4.542219,52.388882],[4.541476,52.388705],[4.541285,52.388617],[4.541233,52.388487],[4.541226,52.38837],[4.541303,52.388251],[4.541447,52.388166],[4.541627,52.388121],[4.541903,52.388125],[4.543264,52.38839],[4.543896,52.388462],[4.544441,52.388473],[4.544923,52.388451],[4.545379,52.388404],[4.545704,52.388343],[4.546236,52.388274],[4.546727,52.388248],[4.547075,52.388292],[4.547494,52.388359],[4.547998,52.388514],[4.54859,52.38875],[4.548991,52.388866],[4.549348,52.388929],[4.549819,52.388961],[4.55019,52.388956],[4.551737,52.388898],[4.552094,52.388848],[4.552425,52.388747],[4.55266,52.388624],[4.552811,52.388493],[4.552958,52.388343],[4.553036,52.38817],[4.553061,52.387987],[4.553033,52.387808],[4.552947,52.387626],[4.552761,52.387428],[4.55205,52.386836],[4.551788,52.386573],[4.551194,52.38579],[4.550909,52.385729],[4.550557,52.385704],[4.55022,52.385714],[4.549823,52.385755],[4.549411,52.385841],[4.54897,52.38597],[4.548533,52.38616],[4.548263,52.386343],[4.548214,52.386455],[4.548257,52.386573],[4.548425,52.386721],[4.548665,52.386815],[4.549018,52.386894],[4.549621,52.386952],[4.550202,52.387041],[4.550732,52.387165],[4.551025,52.387291],[4.551136,52.387442],[4.551151,52.387607],[4.551056,52.387771],[4.550811,52.38792],[4.550591,52.387967],[4.549448,52.388052],[4.548297,52.38805],[4.547074,52.38796],[4.54604,52.387801],[4.5454,52.387678],[4.544694,52.387518],[4.544019,52.387343],[4.543469,52.387144],[4.543267,52.387091],[4.543123,52.387108],[4.542988,52.387222],[4.542844,52.387388],[4.542646,52.387463],[4.542392,52.387469],[4.542144,52.387398],[4.542012,52.387289],[4.541951,52.387172],[4.542012,52.386934],[4.542566,52.38496],[4.542578,52.384828],[4.542517,52.384693],[4.542419,52.384579],[4.542324,52.384506],[4.542089,52.384409],[4.541838,52.384374],[4.540774,52.384363],[4.540557,52.38437],[4.540241,52.3844],[4.539914,52.384465],[4.539645,52.38454],[4.539287,52.384712],[4.539054,52.384902],[4.538895,52.385065],[4.538779,52.385285],[4.538742,52.385478],[4.538775,52.385793],[4.538873,52.386017],[4.540408,52.38829],[4.540491,52.388408]],k=Math.cos(Z[0][1]*Math.PI/180),xs=Z.map(p=>p[0]*k),ys=Z.map(p=>p[1]),mid=a=>(Math.max(...a)+Math.min(...a))/2,sc=100/(Math.max(...xs)-Math.min(...xs)),mx=mid(xs),my=mid(ys);
-const P=Z.map((p,i)=>[(xs[i]-mx)*sc,(ys[i]-my)*sc]),L=[0];for(let i=1;i<P.length;i++)L[i]=L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
-const at=C.map(c=>L[c[1]]/L.at(-1)),wrap=v=>((v%1)+1)%1,car={u:at[0]},seen=new Set();let cur=-1,v=0,gas=0,brake=0,auto;
-function card(i){if(i===cur)return;cur=i;seen.add(i);const[n,,t,d,s,l]=C[i];
-$('#card').innerHTML=`<small>Curva ${i+1} de 14 · ${n}</small><h3>${t}</h3><p>${d}</p><p><small>${s}</small></p><a class="btn p" href="${l}">${l[0]=='m'?'Escríbeme':'Ver en GitHub'}</a><p><small>${seen.size}/14 descubiertas${seen.size==14?' · ¡Vuelta completa!':''}</small></p>`;
-[...$('#dots').children].forEach((b,j)=>{b.setAttribute('aria-current',j==i);b.classList.toggle('seen',seen.has(j))});
-g&&!RM&&g.timeline().from('#card',{x:-60,rotationY:35,opacity:.2,duration:.5,ease:'back.out(1.5)'}).from('#card>*',{y:24,opacity:0,stagger:.07,duration:.35},'<.1')}
-function goTo(i){i=(i+14)%14;auto?.kill();v=0;let d=wrap(at[i]-car.u);if(d>.5)d-=1;
-if(g&&!RM)auto=g.to(car,{u:car.u+d,duration:1.2,ease:'power2.inOut',onComplete:()=>auto=null});else car.u=at[i];card(i)}
-C.forEach((c,i)=>{const b=document.createElement('button');b.textContent=i+1;b.ariaLabel=c[2];b.onclick=()=>goTo(i);$('#dots').append(b)});card(0);
-$('#prev').onclick=()=>goTo(cur-1);$('#next').onclick=()=>goTo(cur+1);
-for(const[id,set]of[['#gas',x=>gas=x],['#brake',x=>brake=x]]){const b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);set(1)};b.onpointerup=b.onpointercancel=b.onblur=()=>set(0);b.onkeydown=e=>{if(e.key==' '||e.key=='Enter')set(1)};b.onkeyup=()=>set(0)}
-let onTrack=false;new IntersectionObserver(([e])=>{onTrack=e.intersectionRatio>.5;if(!onTrack)gas=brake=0},{threshold:[0,.5,1]}).observe($('#vuelta'));
-const key=(e,on)=>{if(!onTrack)return;const m={ArrowUp:'g',w:'g',ArrowDown:'b',s:'b'}[e.key];if(m){e.preventDefault();m=='g'?gas=on:brake=on}else if(on&&e.key=='ArrowRight')goTo(cur+1);else if(on&&e.key=='ArrowLeft')goTo(cur-1)};
-addEventListener('keydown',e=>key(e,1));addEventListener('keyup',e=>key(e,0));
-function drive(dt){v=Math.max(0,Math.min(.14,v+(gas*.09-brake*.2-v*.35*!gas)*dt));if(v>.001){auto?.kill();auto=null;car.u+=v*dt;
-let best=0,m=9;at.forEach((a,i)=>{const d=Math.abs(wrap(car.u-a+.5)-.5);if(d<m){m=d;best=i}});card(best)}}
-let last=performance.now();(function loop(t){drive(Math.min((t-last)/1000,.05));last=t;requestAnimationFrame(loop)})(last);
-// datos -> sistema
-const cv=$('#pc'),x2=cv.getContext('2d'),R=()=>Math.random()-.5;let px=-999,py=-999;
-const pts=Array.from({length:4000},()=>{const d=Math.random()*L.at(-1);let i=1;while(L[i]<d)i++;const f=(d-L[i-1])/(L[i]-L[i-1]||1);return{tx:P[i-1][0]+(P[i][0]-P[i-1][0])*f+R()*3,ty:P[i-1][1]+(P[i][1]-P[i-1][1])*f+R()*3,x:R()*110,y:R()*90}});
-const say=()=>{const n=+$('#n').value;$('#nout').value=n;$('#msg').textContent=n<200?'Pocos datos: solo parece ruido.':n<1200?'Empieza a verse un patrón.':'El sistema se reconoce: es Zandvoort.'};$('#n').oninput=say;say();
-cv.onpointermove=e=>{px=e.offsetX;py=e.offsetY};cv.onpointerleave=()=>px=py=-999;
-let vis=false;new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(cv);
-(function draw(){requestAnimationFrame(draw);if(!vis)return;const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}x2.clearRect(0,0,w,h);const s=Math.min(w/108,h/92),n=+$('#n').value;
-for(let i=0;i<n;i++){const p=pts[i];p.x+=(p.tx-p.x)*(RM?1:.05);p.y+=(p.ty-p.y)*(RM?1:.05);let X=w/2+p.x*s,Y=h/2-p.y*s;const d=Math.hypot(X-px,Y-py);if(d<60){X+=(X-px)/d*(60-d)||0;Y+=(Y-py)/d*(60-d)||0}x2.fillStyle=i%3?'#f5ead2':'#ff6a13';x2.fillRect(X,Y,2.2,2.2)}})();
-// despiece
-const layers=[['GitHub Pages','Publica el archivo'],['HTML','Estructura y contenido'],['CSS','Color, tipografía y 3D'],['Datos','14 curvas y trazado real'],['Three.js','Circuito y coche'],['GSAP','Animaciones y transiciones']];
-$('#stack').innerHTML=layers.map(([a,b],i)=>`<div class="layer" style="transform:translateZ(${i*(RM?55:6)}px)"><b>${a}</b>${b}</div>`).join('');
-if(g&&!RM){g.registerPlugin(ScrollTrigger);
-g.timeline({defaults:{ease:'back.out(1.6)'}}).from('#hero>p',{opacity:0,y:20,stagger:.2}).from('h1 span',{xPercent:i=>i%2?60:-60,opacity:0,skewX:20,stagger:.18,duration:.9},0);
-$('h1').querySelectorAll('span').forEach(s=>s.innerHTML=[...s.textContent].map(c=>c==' '?' ':`<i aria-hidden="true">${c}</i>`).join(''));
-const ls=g.utils.toArray('h1 i');g.fromTo(ls,{fontVariationSettings:'"wdth" 60'},{fontVariationSettings:'"wdth" 112',duration:1.1,ease:'sine.inOut',stagger:{each:.07,repeat:-1,yoyo:true}});
-g.to('h1 span',{xPercent:i=>i%2?-12:12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
-g.utils.toArray('h2').forEach(h=>g.from(h,{opacity:0,y:80,skewY:6,scrollTrigger:{trigger:h,start:'clamp(top 90%)'}}));
-const tl=g.timeline({scrollTrigger:{trigger:'#despiece',start:'top top',end:'+=1200',pin:true,scrub:1}});
-tl.to('.layer',{z:i=>(i-2)*85,stagger:.05}).to('#stack',{rotationZ:28},0);
-const rail=$('#rail'),dist=()=>Math.max(0,rail.scrollWidth-innerWidth+48);
-g.to(rail,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#historia',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}})}
-// escena 3D del circuito
-try{const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
-const el=$('#v3'),ren=new T.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));el.append(ren.domElement);
-const S=new T.Scene();S.background=new T.Color('#081226');const cam=new T.PerspectiveCamera(45,1,.1,900);
-S.add(new T.HemisphereLight('#f5ead2','#081226',2.5));
-const curve=new T.CatmullRomCurve3(P.slice(0,-1).map(p=>new T.Vector3(p[0],0,-p[1])),true,'centripetal');
-const mesh=(geo,color,parent=S)=>{const m=new T.Mesh(geo,new T.MeshStandardMaterial({color}));parent.add(m);return m};
-for(const[r,c,y]of[[1.7,'#ff6a13',-.25],[1.3,'#52607d',0]]){const m=mesh(new T.TubeGeometry(curve,500,r,8,true),c);m.scale.y=.2;m.position.y=y}
-for(let i=0;i<260;i++){const d=mesh(new T.SphereGeometry(1,8,6),'#1c2a47');d.position.set((Math.random()-.5)*190,-3,(Math.random()-.5)*170);d.scale.set(3+Math.random()*5,1+Math.random(),3+Math.random()*5)}
-const marks=at.map((u,i)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#f5ead2';x.arc(32,32,30,0,7);x.fill();x.fillStyle='#081226';x.font='bold 32px sans-serif';x.textAlign='center';x.fillText(i+1,32,43);
-const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));s.position.copy(curve.getPointAt(u)).y=3;s.scale.setScalar(3.6);S.add(s);return s});
-const kart=new T.Group();S.add(kart);mesh(new T.BoxGeometry(1,.5,2.6),'#f5ead2',kart).position.y=.8;mesh(new T.BoxGeometry(2,.15,.5),'#ff6a13',kart).position.set(0,.9,-1.3);
-for(const x of[-.9,.9])for(const z of[-.9,.9]){const w=mesh(new T.CylinderGeometry(.45,.45,.4,12),'#111',kart);w.rotation.z=Math.PI/2;w.position.set(x,.65,z)}
-let chase=false,spin=0,drag=null;const ray=new T.Raycaster(),look=new T.Vector3(),want=new T.Vector3();$('#cam').onclick=()=>chase=!chase;
-el.onpointerdown=e=>drag={x:e.clientX,x0:e.clientX};addEventListener('pointerup',e=>{if(drag&&e.target===ren.domElement&&Math.abs(e.clientX-drag.x0)<6){const r=el.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);const h=ray.intersectObjects(marks)[0];h&&goTo(marks.indexOf(h.object))}drag=null});
-el.onpointermove=e=>{if(drag){spin-=(e.clientX-drag.x)*.005;drag.x=e.clientX}};
-const size=()=>{const w=el.clientWidth,h=el.clientHeight;ren.setSize(w,h);cam.aspect=w/h;w>700?cam.setViewOffset(w,h,-190,0,w,h):cam.setViewOffset(w,h,0,h*.23,w,h);cam.updateProjectionMatrix()};new ResizeObserver(size).observe(el);
-let first=true;ren.setAnimationLoop(()=>{const u=wrap(car.u),p=curve.getPointAt(u),t=curve.getTangentAt(u);kart.position.copy(p);kart.lookAt(p.clone().add(t));
-const far=Math.max(1,1/cam.aspect);if(chase)want.copy(p).addScaledVector(t,-16).setY(9);else want.set(Math.sin(spin)*105*far,100*far,Math.cos(spin)*105*far);
-cam.position.lerp(want,first||RM?1:.07);look.lerp(chase?p:new T.Vector3(),first||RM?1:.1);cam.lookAt(look);first=false;marks.forEach((m,i)=>m.scale.setScalar((i==cur?6:3.6)*(chase?.5:1)));ren.render(S,cam)})
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],g=window.gsap,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,anim=g&&!RM,U='https://github.com/LuisPV05/';
+// ---- secciones con transición
+const scr=all('.scr'),names=['Inicio','Circuito','Tecnologías','Contacto'];let at=0,busy=false;
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.dataset.go=i;$('nav').append(b)});
+function swap(i){scr[at].classList.remove('on');at=i;scr[i].classList.add('on');scr[i].scrollTop=0;all('nav button').forEach((b,j)=>b.setAttribute('aria-current',j==i));if(i==1)enterMap()}
+function go(i){if(busy||i==at||i<0||i>3)return;if(!anim)return swap(i);busy=true;const down=i>at;
+g.timeline({onComplete:()=>busy=false}).set('#wipe i',{transformOrigin:down?'bottom':'top'}).to('#wipe i',{scaleY:1,duration:.45,stagger:.06,ease:'power3.inOut'}).add(()=>swap(i)).set('#wipe i',{transformOrigin:down?'top':'bottom'}).to('#wipe i',{scaleY:0,duration:.45,stagger:.06,ease:'power3.inOut'}).from(scr[i].querySelectorAll('h1 span,h2,p,.row,.mail'),{y:60,opacity:0,stagger:.08,clearProps:'all'},'<.15')}
+all('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));swap(0);
+if(anim)g.timeline().from('h1 span',{yPercent:60,opacity:0,stagger:.2,duration:1,ease:'power4.out'}).from('#inicio p,#inicio .row,nav',{opacity:0,y:30,stagger:.15},'-=.4');
+let lock=0;const edge=d=>{const s=scr[at];return d>0?s.scrollTop+s.clientHeight>=s.scrollHeight-4:s.scrollTop<4};
+addEventListener('wheel',e=>{if(e.target.closest('#card'))return;const d=Math.sign(e.deltaY);if(Math.abs(e.deltaY)<15||!edge(d))return;const n=Date.now();if(n-lock>500)go(at+d);lock=n},{passive:true});
+let t0;addEventListener('touchstart',e=>t0=e.target.closest('#card')?null:e.touches[0],{passive:true});
+addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],dy=t0.clientY-t.clientY;if(Math.abs(dy)>70&&Math.abs(dy)>1.5*Math.abs(t0.clientX-t.clientX)&&edge(Math.sign(dy)))go(at+Math.sign(dy))},{passive:true});
+// ---- galería de tecnologías
+const D='https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/';
+const T=[['Python','python','Datos, modelos predictivos y visión'],['pandas','pandas','Limpieza y análisis de datos'],['scikit-learn','scikitlearn','Clustering y predicción'],['LightGBM','','Vida útil de turbofanes'],['FastAPI','fastapi','API web de predicción'],['Blender','blender','Imágenes sintéticas y modelos 3D'],['MATLAB','matlab','MATLAB y Simulink'],['MongoDB','mongodb','Bases de datos'],['Go','go','Aplicaciones de Infraestructura Virtual','-original-wordmark'],['Java','java','Diseño orientado a objetos'],['C++','cplusplus','Procesado de ADN con kmers'],['TypeScript','typescript','Lenguajes'],['HTML5','html5','Web'],['Linux','linux','Sistemas'],['Docker','docker','Granja web y laboratorios'],['Nginx','nginx','Balanceo de la granja web'],['Apache','apache','Servidores web'],['Git','git','Ramas, PRs y releases'],['GitHub Actions','githubactions','Integración continua'],['Suricata','','Detección de intrusos'],['OpenSSL','','Cifrado y criptoanálisis'],['iptables','','Cortafuegos'],['Wireshark','','Análisis de tráfico'],['Nmap','','Exploración de redes'],['Cisco Packet Tracer','','Simulación de redes']];
+$('#view').innerHTML=T.map(([n,i,d,s])=>`<article class="slide"><div class="logo">${i?`<img src="${D}${i}/${i}${s||'-original'}.svg" alt="" draggable="false">`:n.slice(0,2)}</div><h3>${n}</h3><small>${d}</small></article>`).join('');
+const sl=all('.slide'),pos={v:0};let sel=0,drag=null;
+function lay(){const w=Math.min(300,innerWidth*.68)+18;sl.forEach((e,i)=>{const d=i-pos.v,a=Math.abs(d);e.style.transform=`translateX(${d*w}px) scale(${Math.max(.7,1-a*.12)}) perspective(900px) rotateY(${Math.max(-1,Math.min(1,d))*-24}deg)`;e.style.opacity=Math.max(0,1-a*.3);e.style.visibility=a>3.5?'hidden':'';e.style.zIndex=50-Math.round(a)})}
+function pick(i){sel=Math.max(0,Math.min(T.length-1,i));$('#count').textContent=`${sel+1} / ${T.length}`;sl.forEach((e,j)=>e.ariaHidden=j!=sel);if(anim)g.to(pos,{v:sel,duration:.7,ease:'power3.out',onUpdate:lay,overwrite:true});else{pos.v=sel;lay()}}
+const V=$('#view');V.onpointerdown=e=>{g?.killTweensOf(pos);drag={x:e.clientX,v:pos.v};V.setPointerCapture(e.pointerId)};
+V.onpointermove=e=>{if(drag){pos.v=drag.v-(e.clientX-drag.x)/240;lay()}};
+V.onpointerup=V.onpointercancel=e=>{if(!drag)return;const d=e.clientX-drag.x;let i=Math.round(pos.v);if(i==Math.round(drag.v)&&Math.abs(d)>40)i-=Math.sign(d);drag=null;pick(i)};
+$('#tl').onclick=()=>pick(sel-1);$('#tr').onclick=()=>pick(sel+1);addEventListener('resize',lay);pick(0);
+// ---- circuito: paradas
+const gh=(t,d,s,r)=>[t,`<p>${d}</p><p><small>${s}</small></p><a class="btn p" href="${r[0]=='h'?r:U+r}">Ver en GitHub</a>`];
+const S=[
+[6,'Kart Anatomy',...gh('Kart Anatomy','Visor 3D que estima el efecto de cada pieza del setup. Prototipo académico sin calibrar.','Python · Blender · JavaScript','Kart-Anatomy')],
+[16,'Datos sintéticos',...gh('Synthetic Data Blender','Detector de dados entrenado con renders: 89 % contando puntos en 15 fotos reales.','Blender · YOLO','synthetic-data-blender')],
+[23,'Mantenimiento',...gh('Predictive Maintenance','Vida útil restante de turbofanes (NASA C-MAPSS), RMSE 17.4.','LightGBM · FastAPI','Predictive-Maintenance')],
+[35,'Música',...gh('Music Pattern Analysis','114.000 canciones: clustering y predicción de popularidad.','pandas · scikit-learn','Music-Patern-Analysis')],
+[43,'F1 Analysis',...gh('F1 Analysis','Carreras, campeonatos y duelos entre compañeros.','Python · FastF1 · Jolpica','F1-Analysis')],
+[49,'Suricata IDS',...gh('Suricata IDS','IDS sobre una granja web Docker con 37 reglas propias.','Suricata · iptables','https://github.com/Carlitros20/suricata-ids-lab')],
+[55,'LFSR',...gh('SPSI · Ataque LFSR','Recuperar un texto cifrado con Berlekamp-Massey.','OpenSSL','SPSI-Ataque-LFSR')],
+[64,'LuisMecánico',...gh('LuisMecánico','Gestión de citas de un taller que detecta conflictos de elevadores.','Go','LuisMecanico')],
+[74,'Dermallorente',...gh('Dermallorente','El clima de Granada para elegir cuándo salir con dermatitis o psoriasis.','Go','https://github.com/JJ/Dermallorente')],
+[84,'Másteres',...gh('Elección de Máster','Modelo de la elección de másteres en Andalucía.','Infraestructura Virtual','EleccionMasterAndalucia')],
+[88,'Primeros pasos','Kmer e Irrgarten',`<p><a href="${U}MP_Luis">Kmer</a>: ADN con kmers en C++.<br><a href="${U}Irrgarten">Irrgarten</a>: objetos en Java.</p>`],
+[95,'Tecnologías','Tecnologías que uso',`<p>${T.map(t=>t[0]).join(' · ')}</p>`],
+[101,'Idiomas','Idiomas que hablo','<p>Español: nativo<br>Inglés: C1 Advanced (CAE), Cambridge<br>Alemán: básico</p>'],
+[111,'Formación','Formación y certificaciones','<p>Ingeniería Informática, UGR (último curso), Mención en TI.</p>'+$('#certs').innerHTML]];
+const Z=[[4.540491,52.388408],[4.542096,52.390776],[4.542706,52.391645],[4.542844,52.391741],[4.543031,52.391795],[4.543235,52.391811],[4.543424,52.391787],[4.543602,52.391713],[4.543726,52.39162],[4.543792,52.391504],[4.543797,52.391375],[4.54362,52.391124],[4.543111,52.390368],[4.542947,52.390016],[4.542881,52.389649],[4.542916,52.389305],[4.542863,52.389165],[4.542738,52.389071],[4.542488,52.388947],[4.542219,52.388882],[4.541476,52.388705],[4.541285,52.388617],[4.541233,52.388487],[4.541226,52.38837],[4.541303,52.388251],[4.541447,52.388166],[4.541627,52.388121],[4.541903,52.388125],[4.543264,52.38839],[4.543896,52.388462],[4.544441,52.388473],[4.544923,52.388451],[4.545379,52.388404],[4.545704,52.388343],[4.546236,52.388274],[4.546727,52.388248],[4.547075,52.388292],[4.547494,52.388359],[4.547998,52.388514],[4.54859,52.38875],[4.548991,52.388866],[4.549348,52.388929],[4.549819,52.388961],[4.55019,52.388956],[4.551737,52.388898],[4.552094,52.388848],[4.552425,52.388747],[4.55266,52.388624],[4.552811,52.388493],[4.552958,52.388343],[4.553036,52.38817],[4.553061,52.387987],[4.553033,52.387808],[4.552947,52.387626],[4.552761,52.387428],[4.55205,52.386836],[4.551788,52.386573],[4.551194,52.38579],[4.550909,52.385729],[4.550557,52.385704],[4.55022,52.385714],[4.549823,52.385755],[4.549411,52.385841],[4.54897,52.38597],[4.548533,52.38616],[4.548263,52.386343],[4.548214,52.386455],[4.548257,52.386573],[4.548425,52.386721],[4.548665,52.386815],[4.549018,52.386894],[4.549621,52.386952],[4.550202,52.387041],[4.550732,52.387165],[4.551025,52.387291],[4.551136,52.387442],[4.551151,52.387607],[4.551056,52.387771],[4.550811,52.38792],[4.550591,52.387967],[4.549448,52.388052],[4.548297,52.38805],[4.547074,52.38796],[4.54604,52.387801],[4.5454,52.387678],[4.544694,52.387518],[4.544019,52.387343],[4.543469,52.387144],[4.543267,52.387091],[4.543123,52.387108],[4.542988,52.387222],[4.542844,52.387388],[4.542646,52.387463],[4.542392,52.387469],[4.542144,52.387398],[4.542012,52.387289],[4.541951,52.387172],[4.542012,52.386934],[4.542566,52.38496],[4.542578,52.384828],[4.542517,52.384693],[4.542419,52.384579],[4.542324,52.384506],[4.542089,52.384409],[4.541838,52.384374],[4.540774,52.384363],[4.540557,52.38437],[4.540241,52.3844],[4.539914,52.384465],[4.539645,52.38454],[4.539287,52.384712],[4.539054,52.384902],[4.538895,52.385065],[4.538779,52.385285],[4.538742,52.385478],[4.538775,52.385793],[4.538873,52.386017],[4.540408,52.38829],[4.540491,52.388408]],k=Math.cos(Z[0][1]*Math.PI/180),xs=Z.map(p=>p[0]*k),ys=Z.map(p=>p[1]),mid=a=>(Math.max(...a)+Math.min(...a))/2,sc=100/(Math.max(...xs)-Math.min(...xs)),P=Z.map((p,i)=>[(xs[i]-mid(xs))*sc,(mid(ys)-ys[i])*sc]);
+const view={x:0,z:0,d:1,a:0,h:1.5};let cur=-1,playing=!RM,el=0,entered=false,size=()=>{};
+S.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`${i+1}<span> · ${s[1]}</span>`;b.ariaLabel=s[2];b.onclick=()=>show(i);$('#pins').append(b)});
+function show(i){cur=i<0?-1:i%S.length;el=0;const s=S[cur];
+$('#card').innerHTML=s?`<small>Curva ${cur+1} de ${S.length}</small><h3>${s[2]}</h3>${s[3]}`:`<small>Circuito de Zandvoort</small><h3>Mi CV en ${S.length} curvas</h3><p>Proyectos, tecnologías, idiomas y formación. El recorrido avanza solo; pulsa en el mapa para pasar o elige una curva.</p>`;
+all('#pins button').forEach((b,j)=>b.setAttribute('aria-current',j==cur));
+const to=s?{x:P[s[0]][0],z:P[s[0]][1],d:38,a:view.a+.7,h:.75}:{x:0,z:0,d:150,a:Math.round(view.a/(2*Math.PI))*2*Math.PI,h:1.5};
+if(anim){g.to(view,{...to,duration:2,ease:'power2.inOut',overwrite:true});g.fromTo('#card',{x:-40,opacity:0},{x:0,opacity:1,duration:.6})}else Object.assign(view,to)}
+function enterMap(){size();if(!entered){entered=true;show(-1)}}
+const setPlay=v=>{playing=v;$('#play').textContent=v?'Pausa':'Reproducir'};setPlay(playing);
+$('#play').onclick=()=>setPlay(!playing);$('#all').onclick=()=>{setPlay(false);show(-1)};$('#fwd').onclick=()=>show(cur+1);$('#back').onclick=()=>show(cur<1?S.length-1:cur-1);
+addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1,ArrowDown:'n',PageDown:'n',ArrowUp:'p',PageUp:'p'}[e.key];if(!d)return;if(d=='n')go(at+1);else if(d=='p')go(at-1);else if(at==1)show(d>0?cur+1:cur<1?S.length-1:cur-1);else if(at==2)pick(sel+d)});
+let last=performance.now(),hold=false;$('#card').onpointerenter=()=>hold=true;$('#card').onpointerleave=()=>hold=false;
+(function tick(t){requestAnimationFrame(tick);const dt=Math.min((t-last)/1000,.05);last=t;if(at!=1||!playing||hold||document.hidden||$('#card:focus-within'))return;el+=dt;const dur=cur<0?4:7;$('#time').style.transform=`scaleX(${el/dur})`;view.a+=dt*.03;if(el>=dur)show(cur+1)})(last);
+// ---- mapa 3D
+try{const T3=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+const box=$('#map'),ren=new T3.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));box.append(ren.domElement);
+const sc3=new T3.Scene();sc3.background=new T3.Color('#4d7f68');const cam=new T3.PerspectiveCamera(42,1,.5,1500);
+const sun=new T3.DirectionalLight('#fff6e8',1.8);sun.position.set(-40,80,30);sc3.add(sun,new T3.HemisphereLight('#d8ecf2','#35584a',1.6));
+const add=(geo,c,x=0,y=0,z=0)=>{const m=new T3.Mesh(geo,new T3.MeshStandardMaterial({color:c,roughness:1}));m.position.set(x,y,z);sc3.add(m);return m};
+const curve=new T3.CatmullRomCurve3(P.slice(0,-1).map(p=>new T3.Vector3(p[0],0,p[1])),true,'centripetal');
+for(const[r,c,y]of[[2.3,'#c9d8c4',-.25],[1.9,'#6a93a8',-.1],[1.3,'#374f59',.05]]){const m=add(new T3.TubeGeometry(curve,600,r,8,true),c,0,y);m.scale.y=.12}
+add(new T3.BoxGeometry(300,1,800),'#5f93ab',-222,-1);add(new T3.BoxGeometry(14,1,800),'#c8c3a4',-65,-1.2);
+const line=curve.getSpacedPoints(300),sphere=new T3.IcosahedronGeometry(1,1),cone=new T3.ConeGeometry(1,2.4,7);let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+for(let i=0;i<700;i++){const x=rnd()*220-55,z=rnd()*180-90;if(line.some(p=>(p.x-x)**2+(p.z-z)**2<22))continue;if(i%3){const m=add(cone,i%2?'#3d6e58':'#467a60',x,.8,z);m.scale.setScalar(.6+rnd()*.7)}else{const m=add(sphere,'#6d9c7c',x,-.5,z);m.scale.set(2+rnd()*4,.8+rnd(),2+rnd()*4)}}
+for(const i of[2,110,114]){const p=P[i];add(new T3.BoxGeometry(2.5,2,9),'#d5e2dc',p[0]-5,1,p[1]).rotation.y=.4}
+size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w)return;ren.setSize(w,h);cam.aspect=w/h;w>700?cam.setViewOffset(w,h,-180,0,w,h):cam.setViewOffset(w,h,0,h*.2,w,h);cam.updateProjectionMatrix()};new ResizeObserver(size).observe(box);
+let press=null;box.onpointerdown=e=>{press={x:e.clientX,x0:e.clientX,y0:e.clientY};box.setPointerCapture(e.pointerId)};
+box.onpointermove=e=>{if(press){view.a-=(e.clientX-press.x)*.006;press.x=e.clientX}};
+box.onpointerup=e=>{if(press&&Math.hypot(e.clientX-press.x0,e.clientY-press.y0)<6)show(cur+1);press=null};
+const v=new T3.Vector3();ren.setAnimationLoop(()=>{if(at!=1)return;const far=view.d*Math.max(1,.95/cam.aspect);
+cam.position.set(view.x+Math.sin(view.a)*far*Math.cos(view.h),far*Math.sin(view.h),view.z+Math.cos(view.a)*far*Math.cos(view.h));cam.lookAt(view.x,0,view.z);cam.updateMatrixWorld();
+all('#pins button').forEach((b,i)=>{const p=P[S[i][0]];v.set(p[0],2,p[1]).project(cam);b.style.transform=`translate(${(v.x+1)/2*box.clientWidth}px,${(1-v.y)/2*box.clientHeight}px) translate(-50%,-100%)`});ren.render(sc3,cam)})
 }catch(e){console.error('Sin escena 3D',e)}
 </script></body></html>
